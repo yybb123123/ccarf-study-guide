@@ -6372,6 +6372,7 @@ body:not(.gd-tool) .foot-keys{display:none}
         return '<li style="margin:14px 0"><strong>'+esc(q.question)+'</strong><p>'+ (ok?'答对':sel.length?'答错':'未答')+' · 你的答案 '+esc(sel.map(function(i){return String.fromCharCode(65+i);}).join(",")||"未答")+' · 正确答案 '+esc(q.correctAnswers.map(function(i){return String.fromCharCode(65+i);}).join(","))+'</p><ol type="A">'+q.options.map(function(o,i){return '<li>'+esc(o)+'<br>'+esc(q.optionAnalysis[i])+'</li>';}).join("")+'</ol><p class="hint">'+esc(q.explanation)+' · 考纲 '+esc(q.taskStatementIds.join(", "))+' · PDF 第 '+esc(q.sourcePage)+' 页</p></li>';
       }).join("")+'</ol></details><p class="hint">此固定卷仅为编写者自检原创题；未独立审校，不写入正式 TS 掌握度证据。</p>' : "") +
       '<p class="hint">这是本站的模拟练习指标，不是官方评分；720 分规则仅作说明，不能换算官方分数。</p><p><a class="btn btn-primary" href="#top">返回今日课堂，继续复盘 →</a></p></div>';
+    window.dispatchEvent(new Event("ccarf:exam-submitted"));
   }
   function initExam() {
     loadBank().then(function (bank) {
@@ -6717,6 +6718,7 @@ function hasActiveExam(){return !!(window.CCARF_examActive&&window.CCARF_examAct
 function examLink(){var paper="ABC"[state.day-12];var saved=read("ccarf.exam",null);if(saved&&!saved.submitted&&saved.paper&&saved.paper!==paper){$("gdNotice").textContent="已有 "+saved.paper+" 卷正在作答，先完成当前考试。";}var target=saved&&!saved.submitted&&saved.paper?saved.paper:paper;var tab=document.querySelector('#studio [data-tab="exam"]');if(tab)tab.click();$("examPaper").value=target;location.hash="studio";if(!hasActiveExam())$("examStartFull").click();}
 function goHash(){var h=location.hash;var tool=!!h&&h!=="#top"&&h!=="#guided"&&h!=="#main";document.body.classList.toggle("gd-tool",tool);if(!tool)render();}
 window.addEventListener("hashchange",goHash);
+window.addEventListener("ccarf:exam-submitted",render);
 function passed(d,l){return l.quiz.every(function(q,i){return d.answers[i]===q[4];});}
 function showCoach(show){slot.hidden=!show;}
 function askPrompt(){var d=dayState(),l=lessons[state.day-1],step=d.step;if(!l||step===1||step===2||step===3)return "";
