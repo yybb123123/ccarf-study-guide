@@ -6103,21 +6103,12 @@ body.is-remote .file-hit{opacity:.85}
   }
 
   function examBankInfo(bank) {
-    var counts = {}, types = { single: 0, multiple: 0 };
-    bank.forEach(function (q) {
-      if (!q.verified) return;
-      counts[q.domain] = (counts[q.domain] || 0) + 1;
-      types[q.type] = (types[q.type] || 0) + 1;
-    });
-    var verified = bank.filter(function (q) { return q.verified === true; }).length;
-    var cov = C.scenarioCoverage(bank, 60, 4);
-    var maxPer = Math.max.apply(null, Object.keys(cov.counts).map(function (k) { return cov.counts[k]; }).concat([0]));
-    var info = $("examBankInfo");
-    if (info) info.innerHTML = "<span>可用题库：<b>" + verified + "</b> 题（单选 " + types.single + " / 多选 " + types.multiple + "）</span>" +
-      "<span>四情景组卷：<b>" + cov.eligible.length + " / 4</b> 个情景达到每卷 15 题</span>" +
-      Object.keys(DOMAIN_NAMES).map(function (d) { return "<span>" + d + "：" + (counts[d] || 0) + "</span>"; }).join("");
-    var full = $("examStartFull"), notice = $("examNotice");
-    if (notice) notice.textContent = "固定 A/B/C 卷与原专项题库分开；模拟卷不调用 API。选择一套后开始，交卷后可看完整逐项解析。";
+    var counts={},types={single:0,multiple:0};
+    bank.forEach(function(q){if(!q.verified)return;counts[q.domain]=(counts[q.domain]||0)+1;types[q.type]=(types[q.type]||0)+1;});
+    var verified=bank.filter(function(q){return q.verified===true;}).length;
+    var info=$("examBankInfo");
+    if(info)info.innerHTML="<span>固定模拟：A/B/C 各 60 道英文原创题（尚未独立审校）</span><span>原专项题库：<b>"+verified+"</b> 题（单选 "+types.single+" / 多选 "+types.multiple+"）</span>"+Object.keys(DOMAIN_NAMES).map(function(d){return "<span>"+d+"："+(counts[d]||0)+"</span>";}).join("");
+    var notice=$("examNotice");if(notice)notice.textContent="固定卷不调用 API。选择一套开始，交卷后可查看完整逐项解析。";
   }
   function saveExam() { if (examState) writeJSON(EXAM_KEY, examState); }
   function examLeft() { return examState ? C.examRemainingMs(examState.startedAt, examState.minutes) : 0; }
