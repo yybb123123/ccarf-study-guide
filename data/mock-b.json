@@ -1,0 +1,2053 @@
+{
+  "schema": 1,
+  "paper": "B",
+  "minutes": 120,
+  "reviewStatus": "author-self-checked; independent-review-pending",
+  "questions": [
+    {
+      "id": "MOCK-B-01",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.1"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A host receives a tool result, then a model response stopped by max_tokens before the answer is complete. What should the host record?",
+      "options": [
+        "A tool_use request even when no tool call exists",
+        "A valid excuse to drop the conversation history",
+        "A truncated response needing an explicit recovery policy rather than a normal successful completion",
+        "A completed support case"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "区分截断与 end_turn 正常结束。",
+      "optionAnalysis": [
+        "错误：停止原因不能任意转换。",
+        "错误：会丢失已核实事实。",
+        "正确：区分截断与 end_turn 正常结束。",
+        "错误：客户问题可能未解决。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.1",
+      "sourcePage": 5,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-02",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.1"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "The agent retrieves a shipment record whose status changes its next decision. The host is currently sending each new API request without previous tool results. What should change?",
+      "options": [
+        "Send only the original user text again",
+        "Force a fixed next tool regardless of status",
+        "Place results in a UI log never sent to the model",
+        "Include the relevant conversation and tool results with the next model request"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "工具结果必须进入后续推理上下文。",
+      "optionAnalysis": [
+        "错误：模型无法利用调查结果。",
+        "错误：破坏动态决策。",
+        "错误：记录不等于模型可见。",
+        "正确：工具结果必须进入后续推理上下文。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.1",
+      "sourcePage": 5,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-03",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.4"
+      ],
+      "scenarioId": "S1",
+      "type": "multiple",
+      "question": "A customer requests a refund after a partial return. The agent verifies ownership but not the returned quantity. Select TWO requirements for safe automation.",
+      "options": [
+        "Require backend confirmation of the eligible returned quantity before committing the refund",
+        "Calculate the permitted refund from authoritative transaction and policy data",
+        "Allow the model to invent quantity from the conversation",
+        "Treat customer sentiment as proof of eligibility"
+      ],
+      "correctAnswers": [
+        0,
+        1
+      ],
+      "explanation": "必要条件必须由可信状态验证；金额由可信业务规则约束。",
+      "optionAnalysis": [
+        "正确：必要条件必须由可信状态验证。",
+        "正确：金额由可信业务规则约束。",
+        "错误：可能超额退款。",
+        "错误：情绪与资格无关。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.4",
+      "sourcePage": 7,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-04",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.4"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "An agent escalates a disputed charge after determining the probable cause. Human staff cannot see the previous transcript. What handoff is most useful?",
+      "options": [
+        "An instruction to start the entire investigation again",
+        "A structured summary of verified customer ID, disputed amount, evidence, attempted actions and escalation reason",
+        "Only a label saying difficult case",
+        "The agent's raw internal reasoning without transaction details"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "交接需包含事实与调查状态。",
+      "optionAnalysis": [
+        "错误：重复劳动且体验差。",
+        "正确：交接需包含事实与调查状态。",
+        "错误：缺少继续处理所需上下文。",
+        "错误：不能代替业务事实。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.4",
+      "sourcePage": 7,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-05",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.5"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A support tool includes unnecessary confidential fields in each response. Which hook pattern best limits what the model receives?",
+      "options": [
+        "Hide the fields only in the visual transcript",
+        "Increase the context window",
+        "Transform or redact the tool result before it is delivered into model context",
+        "Ask the model not to remember the fields after receiving them"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "PostToolUse 类转换可确定性最小化数据。",
+      "optionAnalysis": [
+        "错误：未减少模型可见信息。",
+        "错误：扩大容量而非减少暴露。",
+        "正确：PostToolUse 类转换可确定性最小化数据。",
+        "错误：数据已经进入上下文。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.5",
+      "sourcePage": 7,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-06",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.2"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A coordinator has specialists for shipping, payments and identity. A verified customer asks only for the expected arrival date. How should the coordinator delegate?",
+      "options": [
+        "Invoke all three specialists every time",
+        "Ask the payment specialist to infer the shipment date",
+        "Always escalate single-issue requests",
+        "Invoke the shipping specialist with the verified relevant order facts"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "根据请求动态选择所需角色。",
+      "optionAnalysis": [
+        "错误：增加成本且身份工作重复。",
+        "错误：角色与数据不匹配。",
+        "错误：不必要的人工负担。",
+        "正确：根据请求动态选择所需角色。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.2",
+      "sourcePage": 5,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-07",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.6"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A return workflow always performs eligibility validation, amount calculation, then confirmation in that exact dependency order. Which design best reflects these known steps?",
+      "options": [
+        "An explicit sequential pipeline with prerequisite checks at transitions",
+        "Three independent agents executing the steps simultaneously",
+        "An unrestricted agent deciding whether to skip validation",
+        "One prompt asking for all possible workflows without execution controls"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "固定依赖适合顺序编排并执行门禁。",
+      "optionAnalysis": [
+        "正确：固定依赖适合顺序编排并执行门禁。",
+        "错误：违背前置条件。",
+        "错误：缺少确定性保证。",
+        "错误：不能确保顺序。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.6",
+      "sourcePage": 8,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-08",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.1"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A lookup tool accepts either an account ID or an email, but its description does not state the expected format. Calls frequently pass an order number. How should the interface be improved?",
+      "options": [
+        "Remove validation so the tool accepts the input",
+        "Document accepted identifier formats and distinguish account lookup from order lookup",
+        "Increase retries after invalid calls",
+        "Allow every string to match any identifier type"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "明确输入边界防止误用。",
+      "optionAnalysis": [
+        "错误：可能误查记录。",
+        "正确：明确输入边界防止误用。",
+        "错误：没有修复错误选择。",
+        "错误：降低可靠性。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.1",
+      "sourcePage": 9,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-09",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.2"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A lookup returns zero matching orders with an HTTP success status. What should the tool communicate?",
+      "options": [
+        "A permission denial without evidence",
+        "A fabricated nearest order match",
+        "A successful empty result distinct from service failure",
+        "A transient error requiring retries"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "无匹配是有效查询结果。",
+      "optionAnalysis": [
+        "错误：错误分类。",
+        "错误：引入错误账户数据。",
+        "正确：无匹配是有效查询结果。",
+        "错误：浪费重试。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.2",
+      "sourcePage": 10,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-10",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.3"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A support assistant needs either a lookup_order or lookup_customer call before it can answer a question. The correct tool depends on the user's identifier. What initial tool-choice setting fits?",
+      "options": [
+        "Force lookup_order for every identifier",
+        "none, with the model answering directly",
+        "Use auto and assume a call is mandatory",
+        "any, requiring a tool call while leaving the selection to the model"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "强制调用但保留正确选择空间。",
+      "optionAnalysis": [
+        "错误：可能错误路由。",
+        "错误：不能保证获取事实。",
+        "错误：auto 允许文本回答。",
+        "正确：强制调用但保留正确选择空间。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.3",
+      "sourcePage": 10,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-11",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.4"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "An employee is prototyping a personal MCP integration that teammates should not automatically inherit. Which scope is appropriate?",
+      "options": [
+        "User-level configuration for that personal experimental server",
+        "Commit it in the project's .mcp.json for everyone",
+        "Put the token in shared CLAUDE.md",
+        "Ask the model to discover an unconfigured server automatically"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "个人实验不应放入共享项目配置。",
+      "optionAnalysis": [
+        "正确：个人实验不应放入共享项目配置。",
+        "错误：传播未审核实验。",
+        "错误：暴露密钥。",
+        "错误：未建立连接。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.4",
+      "sourcePage": 11,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-12",
+      "paper": "B",
+      "domain": "D5",
+      "taskStatementIds": [
+        "D5.1"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A ticket concerns two different purchases with distinct refund amounts. A compacted summary has merged their totals. What representation prevents that ambiguity?",
+      "options": [
+        "The most recent order only",
+        "A separate structured record keyed by each order ID and issue",
+        "One overall approximate refund amount",
+        "A free-text statement that both orders have problems"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "按事务关联金额与状态。",
+      "optionAnalysis": [
+        "错误：遗漏另一个诉求。",
+        "正确：按事务关联金额与状态。",
+        "错误：丢失订单对应关系。",
+        "错误：无法可靠执行。"
+      ],
+      "source": "原创模拟；依据考纲目标 D5.1",
+      "sourcePage": 20,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-13",
+      "paper": "B",
+      "domain": "D5",
+      "taskStatementIds": [
+        "D5.2"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A frustrated customer complains about a late delivery but has not requested a human, and the agent can retrieve current tracking data. What is the best initial response?",
+      "options": [
+        "Ignore the complaint and ask for a rating",
+        "Promise compensation without verifying eligibility",
+        "Acknowledge the frustration and offer the authorized tracking resolution",
+        "Escalate solely because the sentiment is negative"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "情绪不等于需要立即升级。",
+      "optionAnalysis": [
+        "错误：没有解决诉求。",
+        "错误：超出已确认权限。",
+        "正确：情绪不等于需要立即升级。",
+        "错误：误将情绪当作复杂度。"
+      ],
+      "source": "原创模拟；依据考纲目标 D5.2",
+      "sourcePage": 21,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-14",
+      "paper": "B",
+      "domain": "D5",
+      "taskStatementIds": [
+        "D5.2"
+      ],
+      "scenarioId": "S1",
+      "type": "single",
+      "question": "A customer asks for an exception not addressed by the published return policy. Which response is most appropriate?",
+      "options": [
+        "Infer a new policy from similar cases",
+        "Deny the request because the agent is uncertain",
+        "Automatically approve all exceptions",
+        "Escalate the unresolved policy question with the relevant facts"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "政策缺口需要有授权人员判断。",
+      "optionAnalysis": [
+        "错误：无权制定政策。",
+        "错误：不确定不证明拒绝合理。",
+        "错误：违反授权边界。",
+        "正确：政策缺口需要有授权人员判断。"
+      ],
+      "source": "原创模拟；依据考纲目标 D5.2",
+      "sourcePage": 21,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-15",
+      "paper": "B",
+      "domain": "D5",
+      "taskStatementIds": [
+        "D5.3"
+      ],
+      "scenarioId": "S1",
+      "type": "multiple",
+      "question": "A payment investigation worker encounters a temporary service outage after finding the relevant invoice. Select TWO pieces of information that help the coordinator recover.",
+      "options": [
+        "The attempted operation and classified service failure",
+        "The verified invoice details already retrieved",
+        "A success flag with no invoice data",
+        "Only a generic 'cannot help' message"
+      ],
+      "correctAnswers": [
+        0,
+        1
+      ],
+      "explanation": "明确失败发生在哪里；保留部分成功结果。",
+      "optionAnalysis": [
+        "正确：明确失败发生在哪里。",
+        "正确：保留部分成功结果。",
+        "错误：隐瞒故障和证据。",
+        "错误：没有可用恢复上下文。"
+      ],
+      "source": "原创模拟；依据考纲目标 D5.3",
+      "sourcePage": 21,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-16",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.2"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A research question requires patent records and regulatory filings, but the coordinator assigns both workers to general web news. Which planning correction best addresses the gap?",
+      "options": [
+        "Remove these evidence types from the user's question",
+        "Decompose by required evidence types and verify coverage before synthesis",
+        "Increase the number of general news workers",
+        "Let the report writer assume the patent and regulatory facts"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "任务分解由证据需求驱动。",
+      "optionAnalysis": [
+        "错误：擅自改变目标。",
+        "正确：任务分解由证据需求驱动。",
+        "错误：重复错误范围。",
+        "错误：无来源推断。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.2",
+      "sourcePage": 5,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-17",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.2"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "In a hub-and-spoke research design, document and web agents disagree about which evidence to investigate next. Where should routing and conflict resolution occur?",
+      "options": [
+        "At whichever agent finishes first",
+        "By automatically discarding the web agent",
+        "At the coordinator, using their reported findings and evidence gaps",
+        "By unlogged direct negotiations between workers"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "中心协调保持可观察性与控制。",
+      "optionAnalysis": [
+        "错误：完成顺序不决定优先级。",
+        "错误：没有判断依据。",
+        "正确：中心协调保持可观察性与控制。",
+        "错误：破坏该拓扑的统一控制。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.2",
+      "sourcePage": 5,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-18",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.3"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A coordinator's agent configuration does not permit the tool used to spawn subagents. What is the direct architectural fix?",
+      "options": [
+        "Give every worker every available tool",
+        "Add a description without granting the invocation capability",
+        "Force the writer to launch the coordinator instead",
+        "Authorize the required subagent invocation tool for the coordinator while keeping other scopes restricted"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "启动代理需要相应授权。",
+      "optionAnalysis": [
+        "错误：扩大无关权限。",
+        "错误：描述不能替代权限。",
+        "错误：颠倒编排责任。",
+        "正确：启动代理需要相应授权。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.3",
+      "sourcePage": 6,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-19",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.3"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A research coordinator gives subagents a minute-by-minute fixed search script. New findings require unfamiliar queries. What prompt design better supports adaptation?",
+      "options": [
+        "Specify the research objective, boundaries and quality criteria, allowing workers to adapt within scope",
+        "Remove every constraint from the research prompt",
+        "Force the same first search on every worker",
+        "Require workers to ignore newly discovered sources"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "目标与验收标准比过细步骤更适合探索。",
+      "optionAnalysis": [
+        "正确：目标与验收标准比过细步骤更适合探索。",
+        "错误：失去范围与质量要求。",
+        "错误：限制不同证据需求。",
+        "错误：损害覆盖。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.3",
+      "sourcePage": 6,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-20",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.6"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A report workflow always extracts source metadata, then checks eligibility, then indexes approved documents. A separate investigation discovers new source types unpredictably. How should these workflows differ?",
+      "options": [
+        "Remove the metadata and eligibility steps",
+        "Use a fixed gated pipeline for indexing and adaptive decomposition for the investigation",
+        "Use the same rigid checklist for both",
+        "Use unrestricted exploration for both"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "分别匹配可预测与开放任务。",
+      "optionAnalysis": [
+        "错误：改变必要流程。",
+        "正确：分别匹配可预测与开放任务。",
+        "错误：不适合动态发现。",
+        "错误：固定依赖缺少执行约束。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.6",
+      "sourcePage": 8,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-21",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.7"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A research session contains outdated cached search results because the underlying dataset was completely replaced. What is more reliable than resuming the old transcript unchanged?",
+      "options": [
+        "Copy all stale search results into a new prompt",
+        "Erase the current dataset to match old results",
+        "Start a fresh session with a structured summary of still-valid objectives and re-read the current data",
+        "Resume and assume older results are authoritative"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "隔离陈旧工具结果并保留有效目标。",
+      "optionAnalysis": [
+        "错误：陈旧问题仍存在。",
+        "错误：破坏真实资料。",
+        "正确：隔离陈旧工具结果并保留有效目标。",
+        "错误：数据已改变。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.7",
+      "sourcePage": 8,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-22",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.1"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A system prompt says 'always analyze documents' whenever it sees the word report, causing the wrong tool to override a clear web-search description. What should be revised?",
+      "options": [
+        "Rename all tools to include report",
+        "Increase document tool permissions",
+        "Ignore the prompt because descriptions are always decisive",
+        "Remove or qualify the keyword-triggered instruction and align routing with actual tool boundaries"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "系统提示可能覆盖清晰工具描述。",
+      "optionAnalysis": [
+        "错误：加剧关联歧义。",
+        "错误：不解决错误选择。",
+        "错误：模型同时受系统提示影响。",
+        "正确：系统提示可能覆盖清晰工具描述。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.1",
+      "sourcePage": 9,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-23",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.2"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A document server denies access because the requested collection is restricted. What should the subagent do?",
+      "options": [
+        "Report a non-retryable permission failure and request an approved alternative or authorization",
+        "Retry indefinitely with the same credentials",
+        "Treat the collection as empty",
+        "Use an unrelated privileged tool to bypass restrictions"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "权限错误不能靠重复尝试解决。",
+      "optionAnalysis": [
+        "正确：权限错误不能靠重复尝试解决。",
+        "错误：浪费且不会获得权限。",
+        "错误：误导覆盖报告。",
+        "错误：违反权限边界。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.2",
+      "sourcePage": 10,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-24",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.3"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A web specialist has a broad fetch_url tool that repeatedly requests unsupported document locations. Which redesign makes its capability more reliable?",
+      "options": [
+        "Suppress validation errors so failed calls look successful",
+        "Use a constrained loader that validates supported URL types and returns structured errors",
+        "Allow any URL and depend on model judgment",
+        "Give it filesystem write access"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "接口约束输入范围与错误处理。",
+      "optionAnalysis": [
+        "错误：隐藏故障。",
+        "正确：接口约束输入范围与错误处理。",
+        "错误：无法保证边界。",
+        "错误：无关权限。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.3",
+      "sourcePage": 10,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-25",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.4"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A team needs standard issue-tracker integration for research references. A maintained community MCP server already meets all requirements. What is a sensible initial choice?",
+      "options": [
+        "Copy unrelated credentials into every prompt",
+        "Avoid any tool and manually invent issue data",
+        "Evaluate and adopt the existing server with suitable authorization and configuration",
+        "Build a custom server before examining existing capabilities"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "标准集成优先复用成熟能力。",
+      "optionAnalysis": [
+        "错误：不安全且不必要。",
+        "错误：缺少真实来源。",
+        "正确：标准集成优先复用成熟能力。",
+        "错误：增加无谓维护。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.4",
+      "sourcePage": 11,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-26",
+      "paper": "B",
+      "domain": "D5",
+      "taskStatementIds": [
+        "D5.1"
+      ],
+      "scenarioId": "S3",
+      "type": "multiple",
+      "question": "A synthesis model repeatedly misses one key result buried in the middle of a long aggregated input. Select TWO practical improvements.",
+      "options": [
+        "Organize detailed results under explicit section headings with metadata",
+        "Append unrelated documents to make the prompt larger",
+        "Delete the key result from the aggregate",
+        "Place a concise key-findings block near the beginning of the input"
+      ],
+      "correctAnswers": [
+        0,
+        3
+      ],
+      "explanation": "结构化信息利于定位；减少重要信息位置劣势。",
+      "optionAnalysis": [
+        "正确：结构化信息利于定位。",
+        "错误：增加注意力负担。",
+        "错误：直接丢失信息。",
+        "正确：减少重要信息位置劣势。"
+      ],
+      "source": "原创模拟；依据考纲目标 D5.1",
+      "sourcePage": 20,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-27",
+      "paper": "B",
+      "domain": "D5",
+      "taskStatementIds": [
+        "D5.3"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A search worker encounters a retryable timeout but a local retry succeeds. What should it return to the coordinator?",
+      "options": [
+        "The recovered results with relevant provenance and status; no unnecessary escalation",
+        "A terminal workflow failure regardless of recovery",
+        "A request for the coordinator to repeat the successful search",
+        "An empty result because the first attempt failed"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "局部恢复成功后返回有效结果。",
+      "optionAnalysis": [
+        "正确：局部恢复成功后返回有效结果。",
+        "错误：不必要中断。",
+        "错误：重复成本。",
+        "错误：丢弃成功证据。"
+      ],
+      "source": "原创模拟；依据考纲目标 D5.3",
+      "sourcePage": 21,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-28",
+      "paper": "B",
+      "domain": "D5",
+      "taskStatementIds": [
+        "D5.4"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A long research job crashes after completing four of six subtasks. Which persistence design supports correct resumption?",
+      "options": [
+        "Rely entirely on the lost in-memory conversation",
+        "A durable manifest identifying completed tasks, output locations and outstanding work",
+        "Only the last generated paragraph",
+        "A countdown timer without result paths"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "结构化状态允许恢复与去重。",
+      "optionAnalysis": [
+        "错误：崩溃后不可恢复。",
+        "正确：结构化状态允许恢复与去重。",
+        "错误：不足以判断任务进度。",
+        "错误：无法定位已完成证据。"
+      ],
+      "source": "原创模拟；依据考纲目标 D5.4",
+      "sourcePage": 22,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-29",
+      "paper": "B",
+      "domain": "D5",
+      "taskStatementIds": [
+        "D5.6"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "A summarizer returns a list of findings and a separate unordered list of source URLs. The next agent cannot determine which URL supports which finding. What should change?",
+      "options": [
+        "Cite the first URL for every claim",
+        "Remove URLs to simplify the summary",
+        "Represent each claim with its associated source, excerpt and location",
+        "Sort URLs alphabetically and keep claims separate"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "显式 claim-source 映射保留出处。",
+      "optionAnalysis": [
+        "错误：伪造支持关系。",
+        "错误：丢失可审计性。",
+        "正确：显式 claim-source 映射保留出处。",
+        "错误：排序不建立对应。"
+      ],
+      "source": "原创模拟；依据考纲目标 D5.6",
+      "sourcePage": 23,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-30",
+      "paper": "B",
+      "domain": "D5",
+      "taskStatementIds": [
+        "D5.6"
+      ],
+      "scenarioId": "S3",
+      "type": "single",
+      "question": "The report contains financial comparisons, technical specifications and narrative news. What presentation preserves the different information types most effectively?",
+      "options": [
+        "Convert every finding to one undifferentiated paragraph",
+        "Use a chart for every claim including qualitative ones",
+        "Remove source-specific qualifiers for consistency",
+        "Use tables for comparable numeric data, structured lists for specifications and prose for narrative, retaining sources"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "按内容类型呈现并保留出处。",
+      "optionAnalysis": [
+        "错误：降低可比较性与定位能力。",
+        "错误：不适合所有信息。",
+        "错误：损害事实语境。",
+        "正确：按内容类型呈现并保留出处。"
+      ],
+      "source": "原创模拟；依据考纲目标 D5.6",
+      "sourcePage": 23,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-31",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.1"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "A developer agent must choose between reading an error log and searching source code depending on earlier results. Which control model supports this without hardcoding every possible path?",
+      "options": [
+        "A model-driven agent loop with restricted tools and explicit stop handling",
+        "A fixed sequence that always runs every possible command",
+        "A controller that stops whenever any text appears",
+        "An unbounded loop with no failure policy"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "根据结果决策且具备边界。",
+      "optionAnalysis": [
+        "正确：根据结果决策且具备边界。",
+        "错误：缺少适应性且浪费资源。",
+        "错误：文本并非终止信号。",
+        "错误：可靠性不足。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.1",
+      "sourcePage": 5,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-32",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.6"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "A developer asks for comprehensive tests in an unfamiliar legacy repository. Which decomposition is most effective?",
+      "options": [
+        "Demand the model write all tests in one pass without exploration",
+        "Map the repository, identify high-risk behavior and dependencies, then prioritize test tasks adaptively",
+        "Generate tests for randomly chosen files first",
+        "Add a single test to every file regardless of behavior"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "先发现结构再针对风险规划。",
+      "optionAnalysis": [
+        "错误：上下文与依赖不足。",
+        "正确：先发现结构再针对风险规划。",
+        "错误：缺少优先级依据。",
+        "错误：机械覆盖不等于有效测试。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.6",
+      "sourcePage": 8,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-33",
+      "paper": "B",
+      "domain": "D1",
+      "taskStatementIds": [
+        "D1.7"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "Two engineers want to evaluate competing database migration strategies based on the same completed repository exploration. What should they do?",
+      "options": [
+        "Run two sessions without supplying the explored findings",
+        "Discard the exploration and choose the faster model",
+        "Create independent forks of the validated exploration session and compare results",
+        "Alternate between strategies in one evolving session"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "共享起点且隔离不同路径。",
+      "optionAnalysis": [
+        "错误：重复探索且基线不一致。",
+        "错误：模型速度不决定方案质量。",
+        "正确：共享起点且隔离不同路径。",
+        "错误：相互干扰。"
+      ],
+      "source": "原创模拟；依据考纲目标 D1.7",
+      "sourcePage": 8,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-34",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.5"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "A targeted Edit operation fails because the old text appears in several identical functions. After identifying the correct file and intended locations, which fallback is appropriate?",
+      "options": [
+        "Repeat the identical ambiguous Edit without changes",
+        "Replace all matches regardless of intent",
+        "Delete and regenerate the repository",
+        "Read the full file and perform a carefully scoped Write with diff and test verification"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "非唯一锚点时可完整读写并验证。",
+      "optionAnalysis": [
+        "错误：仍有相同歧义。",
+        "错误：可能修改无关函数。",
+        "错误：风险远超需求。",
+        "正确：非唯一锚点时可完整读写并验证。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.5",
+      "sourcePage": 12,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-35",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.5"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "A legacy function is exported under several aliases through wrapper modules. How should the assistant trace its consumers?",
+      "options": [
+        "Identify exported aliases and search their usages, following imports and relevant files",
+        "Search only the original implementation name",
+        "Read every binary file in the repository",
+        "Assume all usages are in the same directory"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "按真实符号链追踪调用关系。",
+      "optionAnalysis": [
+        "正确：按真实符号链追踪调用关系。",
+        "错误：可能遗漏别名调用。",
+        "错误：无关且浪费。",
+        "错误：没有依据。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.5",
+      "sourcePage": 12,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-36",
+      "paper": "B",
+      "domain": "D2",
+      "taskStatementIds": [
+        "D2.4"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "A repository MCP tool can answer semantic dependency questions, but the agent consistently chooses Grep because the MCP tool says only 'search'. What change is most useful?",
+      "options": [
+        "Ask developers to manually run both tools every time",
+        "Describe the MCP tool's dependency-aware inputs, output and advantages over text search",
+        "Disable Grep for all tasks",
+        "Rename the server to a random unique word"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "明确能力与选择边界。",
+      "optionAnalysis": [
+        "错误：增加不必要工作。",
+        "正确：明确能力与选择边界。",
+        "错误：Grep 仍适合普通内容查找。",
+        "错误：缺少语义说明。"
+      ],
+      "source": "原创模拟；依据考纲目标 D2.4",
+      "sourcePage": 11,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-37",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.1"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "The team imports a large operations policy into every package's CLAUDE.md, though only one package uses it. Which change reduces irrelevant context?",
+      "options": [
+        "Remove it from every package including the relevant one",
+        "Rely on the model to forget irrelevant rules",
+        "Import the policy only from the relevant package's instructions",
+        "Duplicate the entire policy in all packages"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "模块化导入匹配适用范围。",
+      "optionAnalysis": [
+        "错误：丢失必要标准。",
+        "错误：没有明确加载边界。",
+        "正确：模块化导入匹配适用范围。",
+        "错误：增加维护与上下文负担。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.1",
+      "sourcePage": 12,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-38",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.1"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "Two sessions appear to use different coding instructions despite opening the same repository. What is the most useful initial diagnostic?",
+      "options": [
+        "Assume the newer model always follows the correct standard",
+        "Delete all CLAUDE.md files",
+        "Change the repository language",
+        "Inspect loaded memory files and their user, project and directory scopes"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "先确认实际加载与作用域。",
+      "optionAnalysis": [
+        "错误：不能解释配置差异。",
+        "错误：破坏配置。",
+        "错误：与问题无关。",
+        "正确：先确认实际加载与作用域。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.1",
+      "sourcePage": 12,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-39",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.2"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "An engineer wants a personal version of a shared debugging skill without modifying teammates' behavior. What is the appropriate strategy?",
+      "options": [
+        "Create a separately named user-scoped skill variant",
+        "Overwrite the version-controlled skill for everyone",
+        "Store the modified skill in an unrelated source file",
+        "Rename the shared skill on each teammate's computer"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "个人版本与共享版本隔离。",
+      "optionAnalysis": [
+        "正确：个人版本与共享版本隔离。",
+        "错误：改变其他成员工作流。",
+        "错误：不属于技能配置。",
+        "错误：造成不一致。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.2",
+      "sourcePage": 13,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-40",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.2"
+      ],
+      "scenarioId": "S4",
+      "type": "multiple",
+      "question": "A skill generates boilerplate but must not run deployment commands. Select TWO useful configuration choices.",
+      "options": [
+        "Remove its task description",
+        "Restrict its allowed tools to the file operations it actually needs",
+        "Document expected arguments and intended scope in the skill metadata",
+        "Give it unrestricted Bash access for convenience"
+      ],
+      "correctAnswers": [
+        1,
+        2
+      ],
+      "explanation": "最小权限限制能力；清晰调用契约减少误用。",
+      "optionAnalysis": [
+        "错误：降低正确选择概率。",
+        "正确：最小权限限制能力。",
+        "正确：清晰调用契约减少误用。",
+        "错误：扩大无关权限。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.2",
+      "sourcePage": 13,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-41",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.3"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "A security rule applies to all files under packages/auth and packages/payments, regardless of their directory nesting. Which configuration is most appropriate?",
+      "options": [
+        "A globally loaded rule unrelated to all other work",
+        "Repeat the same rule in every matching source file",
+        "A focused rule with path patterns covering both relevant trees",
+        "One directory-level rule only in packages/auth"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "跨目录匹配适用文件。",
+      "optionAnalysis": [
+        "错误：增加无关上下文。",
+        "错误：冗余且难维护。",
+        "正确：跨目录匹配适用文件。",
+        "错误：遗漏 payments。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.3",
+      "sourcePage": 13,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-42",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.4"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "An engineer needs to understand an unfamiliar codebase before deciding between two integration approaches. Discovery output will be verbose. Which workflow fits?",
+      "options": [
+        "Immediate edits across all suspected files",
+        "Force a single approach before reading source",
+        "Paste every discovered file into the main session",
+        "Plan mode with an Explore subagent returning focused findings before implementation"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "隔离探索并先规划架构。",
+      "optionAnalysis": [
+        "错误：缺少设计依据。",
+        "错误：可能错误选型。",
+        "错误：上下文负担过重。",
+        "正确：隔离探索并先规划架构。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.4",
+      "sourcePage": 14,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-43",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.5"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "A migration must handle missing values, invalid encodings and a strict performance target. What iterative workflow best verifies implementation?",
+      "options": [
+        "Write tests for expected, edge and performance cases first, then iterate on failures",
+        "Write the implementation and test only one typical row",
+        "Ask the model to self-report success without running tests",
+        "Accept a valid syntax check as complete validation"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "测试驱动满足多维要求。",
+      "optionAnalysis": [
+        "正确：测试驱动满足多维要求。",
+        "错误：遗漏边界与性能。",
+        "错误：无执行证据。",
+        "错误：语法不等于行为。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.5",
+      "sourcePage": 15,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-44",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.5"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "A developer reports two bugs that share the same normalization function and may affect one another. How should they be presented to the coding assistant?",
+      "options": [
+        "Ignore one bug until production",
+        "Explain both interacting failures and expected behaviors together",
+        "Fix each without revealing the other",
+        "Replace the normalization function without tests"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "共享依赖需联合分析。",
+      "optionAnalysis": [
+        "错误：遗漏已知问题。",
+        "正确：共享依赖需联合分析。",
+        "错误：可能产生相互冲突的修复。",
+        "错误：风险高且缺少验收。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.5",
+      "sourcePage": 15,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-45",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.6"
+      ],
+      "scenarioId": "S4",
+      "type": "single",
+      "question": "A local automation script needs machine-readable findings rather than prose for downstream parsing. Which CLI configuration is suitable according to the exam guide pattern?",
+      "options": [
+        "Plain prose with a request to be concise",
+        "An unrestricted shell session with no output format",
+        "Non-interactive execution with JSON output and an explicit JSON schema",
+        "Interactive chat output copied by hand"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "自动化结构化契约。",
+      "optionAnalysis": [
+        "错误：缺少结构保证。",
+        "错误：不符合消费端需求。",
+        "正确：自动化结构化契约。",
+        "错误：不可稳定解析。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.6",
+      "sourcePage": 15,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-46",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.6"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "An automated review runs again after a developer fixes two previously reported issues. Duplicate comments annoy the team. How should the new review be instructed?",
+      "options": [
+        "Post every historical finding on every run",
+        "Suppress every issue in files reviewed before",
+        "Delete the previous findings before comparison",
+        "Provide earlier findings and report only new or still-unresolved issues"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "上下文去重并保留未解决问题。",
+      "optionAnalysis": [
+        "错误：重复且降低信任。",
+        "错误：可能漏掉新问题。",
+        "错误：缺少判断基线。",
+        "正确：上下文去重并保留未解决问题。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.6",
+      "sourcePage": 15,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-47",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.6"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "The CI runner generates and reviews a patch in the same model session. The review tends to endorse its own changes. What pipeline change is appropriate?",
+      "options": [
+        "Run a separate review instance using the patch, requirements and project standards",
+        "Keep the same session and ask it to defend its choices",
+        "Skip review whenever tests pass",
+        "Remove requirements from the review prompt"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "隔离生成上下文降低偏差。",
+      "optionAnalysis": [
+        "正确：隔离生成上下文降低偏差。",
+        "错误：强化确认偏差。",
+        "错误：测试未必覆盖所有风险。",
+        "错误：缺少验收依据。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.6",
+      "sourcePage": 15,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-48",
+      "paper": "B",
+      "domain": "D3",
+      "taskStatementIds": [
+        "D3.6"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "Generated tests use nonexistent fixtures and inconsistent naming conventions. What should the repository provide to CI-invoked Claude Code?",
+      "options": [
+        "A larger test-count quota",
+        "Version-controlled project instructions describing fixture availability and valuable test conventions",
+        "A personal note on one developer's laptop",
+        "An instruction to invent missing fixtures silently"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "提供可复用项目标准与实际资源。",
+      "optionAnalysis": [
+        "错误：数量不解决质量与命名问题。",
+        "正确：提供可复用项目标准与实际资源。",
+        "错误：CI 不一定加载个人配置。",
+        "错误：掩盖依赖错误。"
+      ],
+      "source": "原创模拟；依据考纲目标 D3.6",
+      "sourcePage": 15,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-49",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.1"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "A reviewer flags minor whitespace and naming preferences as high-severity issues. Which change most directly restores useful precision?",
+      "options": [
+        "Raise the number of required findings",
+        "Mark all comments as warnings without changing criteria",
+        "Specify reportable categories and severity thresholds with examples, excluding minor style",
+        "Ask the reviewer to be more confident"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "明确类别和严重性标准。",
+      "optionAnalysis": [
+        "错误：增加低价值输出。",
+        "错误：误报仍存在。",
+        "正确：明确类别和严重性标准。",
+        "错误：置信度不定义问题类别。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.1",
+      "sourcePage": 16,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-50",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.1"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "A comment checker reports every incomplete explanation as inaccurate, although the text does not contradict the implementation. Which criterion is better?",
+      "options": [
+        "Require every comment to describe every branch",
+        "Report comments based on their length",
+        "Accept or reject comments using model sentiment",
+        "Report only comments whose claimed behavior conflicts with actual code behavior"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "定义可验证的矛盾条件。",
+      "optionAnalysis": [
+        "错误：过度要求导致误报。",
+        "错误：长度不是准确性。",
+        "错误：与代码事实无关。",
+        "正确：定义可验证的矛盾条件。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.1",
+      "sourcePage": 16,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-51",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.2"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "A branch-coverage reviewer misses negative cases and proposes tests that duplicate covered branches. What examples should the prompt include?",
+      "options": [
+        "Pairs of covered and uncovered branches with the corresponding useful test recommendation",
+        "Only examples of ideal fully covered files",
+        "Unrelated examples of formatting rules",
+        "An example for every file path rather than behavior"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "少样本展示判断边界。",
+      "optionAnalysis": [
+        "正确：少样本展示判断边界。",
+        "错误：无法学习缺口判断。",
+        "错误：不对应测试目标。",
+        "错误：文件名不能决定覆盖。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.2",
+      "sourcePage": 16,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-52",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.2"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "PR findings are often actionable but formatted inconsistently, preventing automatic inline comments. What should be added?",
+      "options": [
+        "Remove location fields from the expected output",
+        "A few complete examples with file location, issue, severity and suggested fix in the expected format",
+        "Ask for a longer essay after every finding",
+        "Show only a list of issue names"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "示例约束输出一致性。",
+      "optionAnalysis": [
+        "错误：无法定位评论。",
+        "正确：示例约束输出一致性。",
+        "错误：增加不可解析内容。",
+        "错误：缺少输出结构。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.2",
+      "sourcePage": 16,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-53",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.3"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "A review pipeline requires one named reporting tool whose schema includes severity and location. Which choice directly ensures that the selected tool is requested?",
+      "options": [
+        "Use any when unrelated tools remain available",
+        "Disable tools and parse arbitrary Markdown",
+        "Force that named tool for the reporting call",
+        "Use auto and accept any plain text"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "确定工具选择满足报告契约。",
+      "optionAnalysis": [
+        "错误：不保证特定报告工具。",
+        "错误：结构不稳定。",
+        "正确：确定工具选择满足报告契约。",
+        "错误：不保证工具调用。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.3",
+      "sourcePage": 17,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-54",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.3"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "A review schema allows severity values low, medium and high, but emerging issue categories may not fit existing labels. Which design keeps category output extensible while preserving structured parsing?",
+      "options": [
+        "Allow all fields to be arbitrary prose",
+        "Force every new category into high severity",
+        "Reject all novel categories without recording detail",
+        "Use a category enum with other plus a detail field and keep severity independently constrained"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "可扩展类别且保留结构。",
+      "optionAnalysis": [
+        "错误：失去机器约束。",
+        "错误：混淆类别与严重性。",
+        "错误：遗漏有效问题。",
+        "正确：可扩展类别且保留结构。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.3",
+      "sourcePage": 17,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-55",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.4"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "A structured finding cites line 240 in a file containing only 120 lines. The original diff includes the correct location. What is the best retry input?",
+      "options": [
+        "Include the diff, invalid finding and specific out-of-range location error",
+        "Ask the model to produce more findings",
+        "Silently set the location to line 120",
+        "Accept the finding because its JSON is valid"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "针对可纠正语义错误反馈。",
+      "optionAnalysis": [
+        "正确：针对可纠正语义错误反馈。",
+        "错误：不解决定位错误。",
+        "错误：可能错误归因。",
+        "错误：语义仍错误。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.4",
+      "sourcePage": 18,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-56",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.4"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "Developers dismiss many review comments but the team cannot identify which constructs trigger false positives. Which structured field would improve feedback analysis?",
+      "options": [
+        "A single overall confidence value for the entire PR",
+        "A detected_pattern field tied to each finding and dismissal outcome",
+        "A random comment identifier with no pattern context",
+        "The reviewer's favorite programming language"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "可聚合错误模式用于改进提示。",
+      "optionAnalysis": [
+        "错误：不能定位具体误报模式。",
+        "正确：可聚合错误模式用于改进提示。",
+        "错误：无法识别共因。",
+        "错误：无关指标。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.4",
+      "sourcePage": 18,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-57",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.5"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "A pre-merge check must return actionable results within minutes, while a weekly audit may finish the next day. Which API approach should be used?",
+      "options": [
+        "Use synchronous calls for the audit only and skip pre-merge",
+        "Queue both tasks with no time expectations",
+        "Use synchronous requests for the blocking pre-merge check and batch requests for the weekly audit",
+        "Use batches for both because cost is lower"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "按延迟约束选择 API。",
+      "optionAnalysis": [
+        "错误：不能满足发布门禁。",
+        "错误：不符合明确 SLA。",
+        "正确：按延迟约束选择 API。",
+        "错误：阻塞任务不能依赖非保证延迟。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.5",
+      "sourcePage": 19,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-58",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.5"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "A team wants to run large nightly test-generation batches using a newly designed prompt. What is the most cost-effective validation sequence?",
+      "options": [
+        "Process all repositories first and evaluate only afterward",
+        "Retry all successful outputs every night",
+        "Remove correlation identifiers to simplify submission",
+        "Refine the prompt on a representative sample before sending the full batch"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "小样本验证减少大规模返工。",
+      "optionAnalysis": [
+        "错误：可能重复大规模错误。",
+        "错误：无必要成本。",
+        "错误：难以追踪结果。",
+        "正确：小样本验证减少大规模返工。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.5",
+      "sourcePage": 19,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-59",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.6"
+      ],
+      "scenarioId": "S5",
+      "type": "multiple",
+      "question": "A security review of a large patch finds local validation bugs but misses a cross-file authorization bypass. Select TWO review passes that address both levels.",
+      "options": [
+        "Focused per-file reviews of local validation and behavior",
+        "A separate integration pass tracing authorization and data flow across files",
+        "A second identical local-only pass with no integration scope",
+        "A formatting-only review of changed lines"
+      ],
+      "correctAnswers": [
+        0,
+        1
+      ],
+      "explanation": "局部检查提高细节覆盖；跨文件审查发现全局问题。",
+      "optionAnalysis": [
+        "正确：局部检查提高细节覆盖。",
+        "正确：跨文件审查发现全局问题。",
+        "错误：仍遗漏跨文件路径。",
+        "错误：无法验证授权逻辑。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.6",
+      "sourcePage": 19,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    },
+    {
+      "id": "MOCK-B-60",
+      "paper": "B",
+      "domain": "D4",
+      "taskStatementIds": [
+        "D4.6"
+      ],
+      "scenarioId": "S5",
+      "type": "single",
+      "question": "A review model's confidence estimates are used to prioritize findings. Which practice makes these estimates more useful for routing?",
+      "options": [
+        "Replace independent review with the original model's confidence",
+        "Compare estimates against labeled outcomes and calibrate thresholds, without treating confidence as proof",
+        "Automatically accept every high-confidence finding",
+        "Suppress all low-confidence findings forever"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "置信度需要实证校准。",
+      "optionAnalysis": [
+        "错误：缺少独立检查。",
+        "正确：置信度需要实证校准。",
+        "错误：仍可能误报。",
+        "错误：可能遗漏真实问题。"
+      ],
+      "source": "原创模拟；依据考纲目标 D4.6",
+      "sourcePage": 19,
+      "sourceDocument": "01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf",
+      "reviewStatus": "author-self-checked; independent-review-pending",
+      "humanReviewed": false,
+      "independentReviewed": false,
+      "verified": false
+    }
+  ]
+}

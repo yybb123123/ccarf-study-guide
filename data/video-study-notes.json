@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "note": "根据此前提供的学习笔记整理的中文摘要，不是完整字幕或官方原文。",
+  "notes": [
+    {
+      "id": "video-note-01",
+      "name": "视频学习笔记 01 · 00:00:00–01:00:00 · Agent loop 与工具调用",
+      "text": "00:10:21 SDK 事件解析；00:21:54 Claude Code CLI 与 SDK 环境；00:47:40 Claude Code 工具、MCP、Skills、Hooks；00:49:23 gather context → take action → verify results；00:51:11 工具 schema 与宿主执行，Read/Write/Edit、Glob/Grep；00:56:46 stop_reason=tool_use 时执行工具并回传匹配 tool_use_id 的 tool_result，end_turn 正常结束。其他停止原因需区分处理。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "00:00:00–01:00:00"
+    },
+    {
+      "id": "video-note-02",
+      "name": "视频学习笔记 02 · 01:00:00–02:00:00 · 手动循环与 Coordinator",
+      "text": "01:01:15 Anthropic SDK 手动循环与 input_schema；01:32:44 固定决策树对比模型驱动选择；01:47:14 不以 DONE 字符串、文本块或迭代上限作为正常完成条件；上限是保护机制。01:52:57 hub-and-spoke coordinator 分解任务、路由、聚合，子代理上下文隔离；01:56:03 简历筛选实验。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "01:00:00–02:00:00"
+    },
+    {
+      "id": "video-note-03",
+      "name": "视频学习笔记 03 · 02:00:00–03:00:00 · 多代理覆盖与路由",
+      "text": "02:14:27 分解过窄会遗漏软技能等维度；分派前与聚合后检查覆盖。02:32:07 动态选择必要代理；02:41:39 cover/exclude 明确分工避免重复研究；02:57:30 coverage evaluator 发现缺口，定向补查并设置最大轮数，必要时声明不完整。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "02:00:00–03:00:00"
+    },
+    {
+      "id": "video-note-04",
+      "name": "视频学习笔记 04 · 03:00:00–04:00:00 · 可观测性与降级",
+      "text": "03:03:55 记录模型调用、工具调用、迭代与错误；防御性 JSON 解析和上下文边界验证。03:17:49 区分 timeout、permission denied、business validation，传递 partial_results/retry_count；非关键失败允许降级，但需披露。03:30:59 prompts/tools/lib/data 分离，重构后回归测试。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "03:00:00–04:00:00"
+    },
+    {
+      "id": "video-note-05",
+      "name": "视频学习笔记 05 · 04:00:00–05:00:00 · Claude Agent SDK",
+      "text": "04:03:35 @tool 与 create_sdk_mcp_server；04:15:50 Agent（旧称 Task）启动隔离子代理；04:18:23 researcher 与 writer 最小权限。04:29:44 AgentDefinition：描述、prompt、tools 等字段需核对 SDK 版本。04:37:56 独立 Agent 调用可并行；依赖任务先完成前置步骤，再去重与综合来源。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "04:00:00–05:00:00"
+    },
+    {
+      "id": "video-note-06",
+      "name": "视频学习笔记 06 · 05:00:00–06:00:00 · 确定性门禁与任务编排",
+      "text": "05:03:43 few-shot 包含边界案例；05:23:11 金融或合规操作前用代码检查必要条件，不依赖 prompt 保证。05:34:13 人工交接包含已尝试操作、原因、客户/订单信息。05:42:16 PreToolUse/PostToolUse 可拦截、校验、转换与审计。05:47:25 固定 pipeline 与 05:53:31 adaptive decomposition；05:54:11 文字冒险游戏由代码维护状态，AI 按需生成内容。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "05:00:00–06:00:00"
+    },
+    {
+      "id": "video-note-07",
+      "name": "视频学习笔记 07 · 06:00:00–07:00:00 · 来源与分支会话",
+      "text": "06:22:06 根据中间发现修正调查方向。06:23:06 摘要压缩可能丢失 URL、日期、原始引文。06:24:26 结构化 finding 保留 claim、source、publication_date、quote。06:47:56 fork session 从共同基线形成独立分析分支，保留会话标识；具体接口按 SDK 版本核验。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "06:00:00–07:00:00"
+    },
+    {
+      "id": "video-note-08",
+      "name": "视频学习笔记 08 · 07:00:00–08:00:00 · Claude Code 会话与设置",
+      "text": "07:09:05 /resume 继续会话；07:17:04 /context 查看上下文占用；07:22:05 /compact 可指定保留重点，/clear 开启新任务。07:31:55 配置作用域与优先级，区分 managed/project/local/user，具体覆盖规则核对版本。07:54:22 deny、ask、allow；单一工具限制不等于全系统限制。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "07:00:00–08:00:00"
+    },
+    {
+      "id": "video-note-09",
+      "name": "视频学习笔记 09 · 08:00:00–09:00:00 · 权限与沙箱",
+      "text": "08:10:22 permission modes 包括 default、acceptEdits、plan、dontAsk；08:16:00 Bash 参数及文件路径权限模式需按官方语法核验。08:20:27 沙箱提供文件系统与网络限制，工具权限与 OS 沙箱属于不同防御层。08:58:57 /status、/debug 排查；CI 使用最小权限，不以全面绕过权限作为常规方案。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "08:00:00–09:00:00"
+    },
+    {
+      "id": "video-note-10",
+      "name": "视频学习笔记 10 · 09:00:00–10:00:00 · 结构化输出与评估",
+      "text": "09:09:07 tool_choice auto/any/tool/none；09:16:12 JSON Schema enum、required、nullable 等控制结构，不能保证事实正确。09:39:07 明确审查范围、严重性、例外条件，减少误报。09:40:57 字段级准确率、分层抽样与人工复核；09:58:06 多来源冲突保留各方出处与日期。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "09:00:00–10:00:00"
+    },
+    {
+      "id": "video-note-11",
+      "name": "视频学习笔记 11 · 10:00:00–11:00:00 · 独立审核与可靠上下文",
+      "text": "10:29:44 用独立上下文 review，减少生成过程确认偏差。10:37:12 确定性验证失败后提供具体错误反馈、有界重试；源资料缺失不能靠重试创造事实。10:44:02 外部 case_facts 保存精确数据；减少无关工具输出，重要约束明确重注入。10:54:39 分模块研究、findings 文件与 manifest 支持恢复。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "10:00:00–11:00:00"
+    },
+    {
+      "id": "video-note-12",
+      "name": "视频学习笔记 12 · 11:00:00–12:38:00 · 批处理、MCP、CI 与客服",
+      "text": "11:24:21 Message Batches 适合非交互延迟容忍任务，持久化 batch_id 并取回结果。11:29:55 MCP Resources 提供上下文，Tools 可执行参数化查询或状态变更；不能认为所有 tool 都写入。11:41:24 Claude Code CI 工作流、仓库权限和 secret 管理。12:15:01 客服先核对政策、身份和上下文；明确要求人工、政策例外、高风险或无进展时合理升级。",
+      "source": "https://www.youtube.com/watch?v=reDRM0tqhNs",
+      "kind": "condensed-study-notes",
+      "range": "11:00:00–12:38:00"
+    }
+  ]
+}
