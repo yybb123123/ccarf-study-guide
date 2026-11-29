@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -824,7 +824,42 @@ body.is-remote .file-hit{opacity:.85}
 .tutor-modes button.is-on{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand-ink)}
 @media(max-width:700px){.readiness{grid-template-columns:repeat(2,1fr)}}
 </style>
-<style>.academy-days,.academy-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:18px 0}.academy-cards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.academy-days button,.academy-cards a,.academy-day,.academy-trap{border:1px solid #64748b80;border-radius:12px;padding:14px;background:#64748b0d;color:inherit}.academy-days button[aria-pressed=true]{background:#175e73;color:white}.academy-day[hidden],.academy-trap[hidden]{display:none}.academy-day h4{margin-top:18px}.academy-trap{margin:8px 0}.academy-trap summary{cursor:pointer}.academy-day a,.academy-cards a{overflow-wrap:anywhere}.academy-legacy{margin:20px 0}.academy-legacy a{display:inline-block;margin:6px 12px 6px 0}</style><style>#overview,#notebooklm,#daily,#selftest{display:none}#plan .sec-head{display:none}#plan:not(:target),#map:not(:target),#practice:not(:target),#external-resources:not(:target){display:none}#studio:not(:target){display:none}#domains:not(:target){display:none}</style></head>
+<style>.academy-days,.academy-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:18px 0}.academy-cards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.academy-days button,.academy-cards a,.academy-day,.academy-trap{border:1px solid #64748b80;border-radius:12px;padding:14px;background:#64748b0d;color:inherit}.academy-days button[aria-pressed=true]{background:#175e73;color:white}.academy-day[hidden],.academy-trap[hidden]{display:none}.academy-day h4{margin-top:18px}.academy-trap{margin:8px 0}.academy-trap summary{cursor:pointer}.academy-day a,.academy-cards a{overflow-wrap:anywhere}.academy-legacy{margin:20px 0}.academy-legacy a{display:inline-block;margin:6px 12px 6px 0}</style><style>#overview,#notebooklm,#daily,#selftest{display:none}#plan .sec-head{display:none}#plan:not(:target),#map:not(:target),#practice:not(:target),#external-resources:not(:target){display:none}#studio:not(:target){display:none}#domains:not(:target){display:none}</style><style id="guided-classroom-css">
+/* Focused classroom: the old resources remain accessible, but do not compete with today's lesson. */
+#top .hero-grid,#top .weight-strip{display:none}
+#top{padding:34px 0 48px;min-height:calc(100vh - 116px);border:0}
+#guided{max-width:860px;margin:0 auto;padding:0 20px}
+#guided [hidden]{display:none!important}
+#guided h1{font-family:var(--font-sans);font-size:clamp(26px,5vw,42px);line-height:1.25;letter-spacing:-.03em;margin:12px 0;color:var(--ink)}
+#guided h2{font-family:var(--font-sans);font-size:clamp(21px,3.5vw,28px);line-height:1.35;margin:8px 0 14px}
+.gd-kicker{font-size:13px;color:var(--ink-3);letter-spacing:.06em;font-weight:700}
+.gd-progress{height:6px;border-radius:6px;background:var(--surface-3);overflow:hidden;margin:14px 0 9px}
+.gd-progress span{display:block;height:100%;background:var(--brand);transition:width .2s}
+.gd-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);margin-top:24px;box-shadow:var(--shadow)}
+.gd-main{display:block;width:100%;font-size:17px;min-height:52px;justify-content:center;margin:22px 0 0;border-radius:12px}
+.gd-muted{color:var(--ink-3);font-size:14px}
+.gd-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.gd-steps{display:flex;gap:5px;list-style:none;padding:0;margin:15px 0 0}
+.gd-steps li{flex:1;height:5px;border-radius:8px;background:var(--surface-3)}
+.gd-steps li.is-done{background:var(--brand)}.gd-steps li.is-current{background:var(--amber);height:7px}
+.gd-content p{line-height:1.7;margin:10px 0}.gd-content ul{padding-left:22px;margin:10px 0}.gd-content li{margin:9px 0}
+.gd-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 0}.gd-node{padding:12px 14px;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:10px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}.gd-arrow{color:var(--ink-3)}
+.gd-link{display:block;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow-wrap:anywhere}
+.gd-opts{display:grid;gap:8px;margin:14px 0}.gd-opts button{text-align:left;white-space:normal;border:1px solid var(--line);padding:12px;border-radius:10px;background:var(--surface-2);color:var(--ink);cursor:pointer;min-height:44px}.gd-opts button[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft)}.gd-feedback{padding:12px 14px;border-left:3px solid var(--brand);background:var(--surface-2);margin:12px 0;line-height:1.6}
+.gd-controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:20px}.gd-controls .btn-primary{flex:1;min-height:48px;border-radius:10px}.gd-controls .btn-quiet{min-height:44px}
+.gd-secondary{margin-top:24px;font-size:14px;color:var(--ink-3)}.gd-secondary summary{cursor:pointer;padding:10px 0}.gd-secondary select{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);padding:10px;border-radius:8px;width:100%;margin:8px 0}.gd-secondary a{display:inline-block;margin:8px 12px 4px 0}
+#guided #coach{padding:0;background:transparent;border:0;margin:16px 0 0;scroll-margin-top:90px}
+#guided #coach>.wrap{padding:0;max-width:none;width:100%}
+#guided #coach .sec-head h2{font-size:18px;margin:0}#guided #coach .sec-head p,#guided #coach .coach-side,#guided #chatQuick{display:none}
+#guided #coach .coach-grid{display:block}#guided #coach .chat-log{min-height:100px;max-height:350px}
+#guided #coach .sec-head{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px}
+#guided #chatInput{min-width:0}
+#academy14:not(:target),#academy-video:not(:target),#academy-traps:not(:target),.academy-legacy{display:none}
+body.gd-tool #top{display:none}body.gd-tool #studio:target,body.gd-tool #academy14:target,body.gd-tool #academy-video:target,body.gd-tool #academy-traps:target{display:block}
+body:not(.gd-tool) .foot-keys{display:none}
+.topnav{gap:16px}.topbar #printBtn{display:none}
+@media(max-width:600px){#top{padding-top:20px}#guided{padding:0 14px}.gd-card{border-radius:14px}.gd-flow{flex-direction:column;align-items:stretch}.gd-arrow{text-align:center;transform:rotate(90deg)}.gd-controls .btn-primary{min-width:160px}.topnav{display:none!important}#guided #coach .chat-log{max-height:300px}}
+</style></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 
@@ -837,14 +872,14 @@ body.is-remote .file-hit{opacity:.85}
       <span class="brand-txt">CCAR-F<b>学习指导台</b></span>
     </a>
 
-    <nav class="topnav" aria-label="章节导航"><a href="#academy14">14天路线</a><a href="#academy-video">视频学习</a><a href="#domains">五大领域</a><a href="#academy-traps">架构陷阱</a><a href="#studio" data-ac-tab="exam">模拟考试</a></nav>
+    <nav class="topnav" aria-label="章节导航"><a href="#top">继续学习</a><a href="#studio" data-ac-tab="review">错题复习</a></nav>
 
     <div class="topbar-actions">
       <div class="progress-chip" title="旧资料阅读进度" hidden style="display:none">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v9l5 3"/><circle cx="12" cy="12" r="9"/></svg>
         <span id="progressText">0 / 15 个单元</span>
       </div>
-      <button class="icon-btn" id="settingsBtn" type="button" aria-label="设置 API 与同步">
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="配置 AI API">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
       </button>
       <button class="icon-btn" id="printBtn" type="button" aria-label="打印或存为 PDF">
@@ -861,6 +896,7 @@ body.is-remote .file-hit{opacity:.85}
 <main id="main">
 
 <section class="hero" id="top">
+<div id="guided" aria-label="引导式学习课堂"><div class="gd-meta"><span class="gd-kicker">CCAR-F · 14 天认证训练营</span><span class="gd-muted" id="gdDayCount"></span></div><div class="gd-progress" role="progressbar" aria-label="课程完成进度" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"><span id="gdBar" style="width:0%"></span></div><p class="gd-muted" id="gdProgress">正在读取学习进度…</p><h1 id="gdTitle">第一课：Agent Loop</h1><p id="gdGoal"></p><section class="gd-card" id="gdWelcome"><span class="gd-kicker">今日学习 · 约 180 分钟</span><h2 id="gdWelcomeTitle">从这里开始</h2><p id="gdWelcomeText">按课堂提示完成当前步骤。你无需先研究资料库或自己想问题。</p><button type="button" class="btn btn-primary gd-main" id="gdStart">开始第一课 →</button><p class="gd-muted">进度在本机自动保存。没有 API Key 也能阅读讲义、看视频并完成自测。</p></section><section class="gd-card" id="gdLesson" hidden><div class="gd-meta"><span class="gd-kicker" id="gdStepLabel"></span><span class="gd-muted" id="gdTime"></span></div><ol id="gdSteps" class="gd-steps" aria-label="本课步骤"></ol><h2 id="gdStepTitle" tabindex="-1"></h2><div class="gd-content" id="gdContent"></div><div id="gdCoachSlot" hidden></div><div class="gd-controls"><button type="button" class="btn btn-quiet" id="gdBack">上一步</button><button type="button" class="btn btn-primary" id="gdNext">完成，继续 →</button></div><p class="gd-muted" id="gdNotice" aria-live="polite"></p></section><details class="gd-secondary"><summary>课程目录与辅助工具（按需打开）</summary><label for="gdDaySelect">跳到某一天（不会自动标记完成）</label><select id="gdDaySelect"></select><a href="#academy14">原课程路线</a><a href="#studio" data-ac-tab="review">错题复习</a><a href="#studio" data-ac-tab="kb">知识库</a><a href="#plan">完整资料</a><a href="#studio" data-ac-tab="exam">模拟考试</a><a href="#academy-traps">架构陷阱</a><a href="#academy-video">视频目录</a></details></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Anthropic 认证 · 备考工作台</p>
@@ -2740,7 +2776,7 @@ body.is-remote .file-hit{opacity:.85}
 <dialog class="sheet" id="settings" aria-labelledby="settingsTitle">
   <form method="dialog" class="sheet-in">
     <header class="sheet-head">
-      <h2 id="settingsTitle">设置 · API 与同步</h2>
+      <h2 id="settingsTitle">设置 · AI API</h2>
       <button class="icon-btn" type="submit" value="close" aria-label="关闭设置">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -4563,7 +4599,7 @@ body.is-remote .file-hit{opacity:.85}
   function academyContext() {
     var panel=document.querySelector('[data-ac-panel]:not([hidden])');
     var done=document.querySelectorAll('[data-ac-done]:checked').length;
-    return {day:panel?panel.dataset.acPanel:"1", lesson:panel?panel.innerText.slice(0,5000):"",done:done};
+    return {day:panel?panel.dataset.acPanel:"1", lesson:panel?panel.textContent.slice(0,5000):"",done:done};
   }
   function buildContext() {
     var c=academyContext();
@@ -4650,6 +4686,8 @@ body.is-remote .file-hit{opacity:.85}
     write(localStorage, "ccarf.chat", history);
   }
 
+  window.CCARF_guidedSend = function(text){return send(text);};
+  window.CCARF_guidedBusy = function(){return busy;};
   async function send(text) {
     if (busy || !text.trim()) return;
     if (window.CCARF_examActive && window.CCARF_examActive()) { toast("闭卷考试进行中，交卷后再使用 AI 导师"); return; }
@@ -4676,12 +4714,14 @@ body.is-remote .file-hit{opacity:.85}
       history.push({ role: "assistant", content: reply || "（没有返回内容）" });
       saveHistory();
       paintHistory();
+      return reply;
     } catch (e) {
       if (ph) ph.remove();
       bubble("assistant", "出错了：" + e.message +
         "\n\n可以依次检查：① API Key 是否正确；② 模型名是否存在（点「获取列表」挑一个）；③ 网络是否可达。" +
         "\n如果提示「跨域」或「网络不可达」，说明这个接口不允许浏览器直连，需要换成 Anthropic 官方接口或支持 CORS 的兼容服务。");
       saveHistory();
+      return null;
     } finally {
       busy = false;
       if (chatSend) { chatSend.disabled = false; chatSend.textContent = "发送"; }
@@ -6285,7 +6325,7 @@ body.is-remote .file-hit{opacity:.85}
       cards = C.upsertCard(cards, card);
     });
     var hist = history.concat([{
-      examId: examState.id, at: at, mode: examState.mode, total: report.total,
+      examId: examState.id, at: at, mode: examState.mode, paper: examState.paper || null, total: report.total,
       correct: report.correct, pct: report.pct, byDomain: report.byDomain, byType: report.byType,
       unanswered: report.unanswered, evidenceApplied: applied.applied
     }]).slice(-10);
@@ -6331,7 +6371,7 @@ body.is-remote .file-hit{opacity:.85}
         var sel=examState.answers[q.id]||[], ok=sel.length&&C.gradeQuestion(q,sel).correct;
         return '<li style="margin:14px 0"><strong>'+esc(q.question)+'</strong><p>'+ (ok?'答对':sel.length?'答错':'未答')+' · 你的答案 '+esc(sel.map(function(i){return String.fromCharCode(65+i);}).join(",")||"未答")+' · 正确答案 '+esc(q.correctAnswers.map(function(i){return String.fromCharCode(65+i);}).join(","))+'</p><ol type="A">'+q.options.map(function(o,i){return '<li>'+esc(o)+'<br>'+esc(q.optionAnalysis[i])+'</li>';}).join("")+'</ol><p class="hint">'+esc(q.explanation)+' · 考纲 '+esc(q.taskStatementIds.join(", "))+' · PDF 第 '+esc(q.sourcePage)+' 页</p></li>';
       }).join("")+'</ol></details><p class="hint">此固定卷仅为编写者自检原创题；未独立审校，不写入正式 TS 掌握度证据。</p>' : "") +
-      '<p class="hint">这是本站的模拟练习指标，不是官方评分；720 分规则仅作说明，不能换算官方分数。</p></div>';
+      '<p class="hint">这是本站的模拟练习指标，不是官方评分；720 分规则仅作说明，不能换算官方分数。</p><p><a class="btn btn-primary" href="#top">返回今日课堂，继续复盘 →</a></p></div>';
   }
   function initExam() {
     loadBank().then(function (bank) {
