@@ -65,10 +65,10 @@ test('API transport: success, empty response, 401/402/429, offline and timeout; 
  const fake='mock-only-not-a-real-key';
  function harness(fetch){
   let persisted=0;
-  const env={fetch,apiKey:()=>fake,cfg:{provider:'deepseek',model:'mock-model',baseUrl:'https://example.invalid/v1'},DEFAULT_MODEL:{},AbortController,setTimeout,clearTimeout,window:{},TypeError,authHeaders:(_,k)=>({authorization:'Bearer '+k}),persist:()=>persisted++,updateCoachState:()=>{}};
+  const env={fetch,apiKey:()=>fake,cfg:{provider:'deepseek',model:'deepseek-flash',baseUrl:'https://example.invalid/v1'},DEFAULT_MODEL:{},AbortController,setTimeout,clearTimeout,window:{},TypeError,authHeaders:(_,k)=>({authorization:'Bearer '+k}),persist:()=>persisted++,updateCoachState:()=>{}};
   const call=vm.runInNewContext(src+'\ncallModel',env);return {call,env};
  }
- let h=harness(async(url,req)=>{assert.equal(url,'https://example.invalid/v1/chat/completions');assert.equal(req.headers.authorization,'Bearer '+fake);assert.equal(JSON.parse(req.body).messages[0].role,'system');return {ok:true,json:async()=>({choices:[{message:{content:'可用'}}]})}});
+ let h=harness(async(url,req)=>{assert.equal(url,'https://example.invalid/v1/chat/completions');assert.equal(req.headers.authorization,'Bearer '+fake);assert.equal(JSON.parse(req.body).messages[0].role,'system');assert.equal(JSON.parse(req.body).model,'deepseek-flash');assert.deepEqual(JSON.parse(req.body).thinking,{type:'disabled'});return {ok:true,json:async()=>({choices:[{message:{content:'可用'}}]})}});
  assert.equal(await h.call([{role:'user',content:'test'}],'system'),'可用');assert.equal(h.env.cfg.verified,true);
  for(const status of [401,402,429]){
   h=harness(async()=>({ok:false,status}));
@@ -78,4 +78,11 @@ test('API transport: success, empty response, 401/402/429, offline and timeout; 
  h=harness(async()=>{throw new TypeError('offline')});await assert.rejects(h.call([],'test'),/网络不可达/);
  h=harness(async()=>{const e=new Error('timeout');e.name='AbortError';throw e});await assert.rejects(h.call([],'test'),/请求超时/);
  h=harness(async()=>{throw new Error(fake)});await assert.rejects(h.call([],'test'),/已隐藏/);assert.ok(!h.env.cfg.lastError.includes(fake));
+});
+
+test('current DeepSeek model defaults and legacy migration preserve custom model IDs',()=>{
+ const src=html.slice(html.indexOf('  function normalizeDeepSeekModel('),html.indexOf('  var migratedModel'));
+ const normalize=vm.runInNewContext(src+'\nnormalizeDeepSeekModel');
+ for(const legacy of ['deepseek-chat','deepseek-reasoner','deepseek-v4-flash','deepseek-v4-flash-vision-exp'])assert.equal(normalize('deepseek',legacy),'deepseek-flash');
+ assert.equal(normalize('deepseek','deepseek-v4-pro'),'deepseek-v4-pro');assert.equal(normalize('openai','deepseek-chat'),'deepseek-chat');assert.match(html,/deepseek: \{ base: "https:\/\/api\.deepseek\.com", model: "deepseek-flash" \}/);
 });
