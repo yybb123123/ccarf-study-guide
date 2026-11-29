@@ -4244,10 +4244,10 @@ body.is-remote .file-hit{opacity:.85}
   var DEBOUNCE = 3500;
   var PRESET = {
     anthropic: { base: "", model: "claude-sonnet-4-5" },
-    deepseek: { base: "https://api.deepseek.com", model: "deepseek-chat" },
+    deepseek: { base: "https://api.deepseek.com", model: "deepseek-flash" },
     openai: { base: "https://api.openai.com/v1", model: "" }
   };
-  var DEFAULT_MODEL = { anthropic: PRESET.anthropic.model, deepseek: "deepseek-chat", openai: "gpt-4o-mini" };
+  var DEFAULT_MODEL = { anthropic: PRESET.anthropic.model, deepseek: "deepseek-flash", openai: "gpt-4o-mini" };
 
   function read(store, k, d) {
     try { var v = store.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
@@ -4284,6 +4284,12 @@ body.is-remote .file-hit{opacity:.85}
     provider: "deepseek", model: "", baseUrl: "https://api.deepseek.com/v1",
     remember: true
   }, cfgStore.cfg);
+
+  function normalizeDeepSeekModel(provider, model) {
+    return provider === "deepseek" && /^(deepseek-chat|deepseek-reasoner|deepseek-v4-flash|deepseek-v4-flash-vision-exp)$/.test(model) ? "deepseek-flash" : model;
+  }
+  var migratedModel = normalizeDeepSeekModel(cfg.provider, cfg.model);
+  if (migratedModel !== cfg.model) { cfg.model = migratedModel; cfg.verified = false; cfg.lastError = ""; persist(); }
 
   function apiKey() { return cfg.remember ? cfgStore.key : (cfgStore.sessionKey || cfgStore.key); }
 
@@ -4351,7 +4357,7 @@ body.is-remote .file-hit{opacity:.85}
     var hint = $("providerHint");
     if (hint) {
       hint.textContent = p === "deepseek"
-        ? "填 DeepSeek 的 Key（sk-…），模型选 deepseek-chat 或 deepseek-reasoner。"
+        ? "填 DeepSeek 的 Key（sk-…），模型选 deepseek-flash（默认）或 deepseek-v4-pro。"
         : (p === "anthropic"
           ? "Anthropic 控制台创建，形如 sk-ant-…"
           : "任何兼容 OpenAI 的接口，需允许浏览器跨域访问。");
@@ -4505,14 +4511,14 @@ body.is-remote .file-hit{opacity:.85}
         return (data.content || []).map(function (b) { return b.text || ""; }).join("\n").trim();
       }
       var base = (cfg.baseUrl || "https://api.openai.com/v1").replace(/\/$/, "");
+      var payload = {model: model, max_tokens: 1500, messages: [{ role: "system", content: system }].concat(messages)};
+      // Current official DeepSeek models default to thinking; disable for bounded-cost tutoring.
+      if (cfg.provider === "deepseek" && /^(deepseek-flash|deepseek-v4-pro)$/.test(model)) payload.thinking = {type:"disabled"};
       var r2 = await fetch(base + "/chat/completions", {
         method: "POST",
         headers: authHeaders("openai", key),
         signal: ctrl.signal,
-        body: JSON.stringify({
-          model: model, max_tokens: 1500,
-          messages: [{ role: "system", content: system }].concat(messages)
-        })
+        body: JSON.stringify(payload)
       });
       if (!r2.ok) throw new Error(await errText(r2));
       var d2 = await r2.json();
@@ -4739,7 +4745,8 @@ body.is-remote .file-hit{opacity:.85}
       }
       setStatus("正在测试…");
       cfg.provider = fields.provider.value;
-      cfg.model = fields.model.value.trim() || DEFAULT_MODEL[cfg.provider];
+      cfg.model = normalizeDeepSeekModel(cfg.provider, fields.model.value.trim() || DEFAULT_MODEL[cfg.provider]);
+      fields.model.value = cfg.model;
       cfg.baseUrl = fields.baseUrl.value.trim();
       cfg.remember = !!fields.remember.checked;
       cfgStore.key=cfg.remember?key:"";cfgStore.sessionKey=cfg.remember?"":key;
