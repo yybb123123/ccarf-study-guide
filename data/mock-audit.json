@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "questions": 180,
+  "papers": {
+    "A": 60,
+    "B": 60,
+    "C": 60
+  },
+  "domainsPerPaper": {
+    "D1": 16,
+    "D2": 11,
+    "D3": 12,
+    "D4": 12,
+    "D5": 9
+  },
+  "scenariosPerPaper": {
+    "A": [
+      "S1",
+      "S2",
+      "S3",
+      "S6"
+    ],
+    "B": [
+      "S1",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "C": [
+      "S2",
+      "S4",
+      "S5",
+      "S6"
+    ]
+  },
+  "itemsPerScenario": 15,
+  "multipleResponse": 12,
+  "uniqueExactStems": 180,
+  "lexicalJaccard": {
+    "threshold": 0.35,
+    "flaggedPairs": 0,
+    "method": "lowercase word sets excluding common function words; all 16,110 pairs"
+  },
+  "correctOptionOccurrences": {
+    "A": 48,
+    "B": 51,
+    "C": 47,
+    "D": 46
+  },
+  "source": "Repository exam-objectives.json task statement IDs and PDF page indices",
+  "review": {
+    "authorSelfCheck": true,
+    "structuralChecks": true,
+    "independentSemanticReview": false,
+    "humanReview": false,
+    "officialExamQuestions": false,
+    "note": "Original practice questions. Lexical uniqueness does not establish semantic independence or exam equivalence."
+  }
+}
