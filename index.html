@@ -6384,6 +6384,8 @@ body:not(.gd-tool) .foot-keys{display:none}
       }
       if (saved && Array.isArray(saved.questions) && saved.questions.length) {
         examState = saved;
+        if (saved.paper && $("examPaper")) $("examPaper").value=saved.paper;
+        if (location.hash === "#studio") { var resumeTab=document.querySelector('#studio .tab[data-tab="exam"]');if(resumeTab)resumeTab.click(); }
         if (examLeft() <= 0) { examState.submitted = false; submitExam(true); }
         else {
           $("examSetup").hidden = true;
@@ -6739,6 +6741,8 @@ $("gdTitle").textContent=l?("第 "+state.day+" 课： "+l.title):("Day "+state.d
 $("gdGoal").textContent=l?l.goal:"完成 60 道英文原创模拟题（120 分钟），再用 60 分钟复盘。模拟题尚未独立审校，成绩不是官方考试分数。";
 $("gdDaySelect").value=String(state.day);$("gdWelcome").hidden=d.started;$("gdLesson").hidden=!d.started;$("gdStart").textContent=d.done?"复习本课 →":d.started?"继续学习 →":state.day===1?"开始第一课 →":"开始今日学习 →";
 if(!d.started){showCoach(false);return;}
+if(d.done&&state.day===14){$("gdWelcome").hidden=false;$("gdLesson").hidden=true;showCoach(false);$("gdWelcomeTitle").textContent="训练营已完成";$("gdWelcomeText").textContent="你的 14 天练习进度已记录。请继续复习错题和薄弱领域；这不是官方认证通过证明。";$("gdStart").textContent="复习最后一课 →";return;}
+$("gdWelcomeTitle").textContent="从这里开始";$("gdWelcomeText").textContent="按课堂提示完成当前步骤。你无需先研究资料库或自己想问题。";
 var step=d.step,content="",total=l?6:2,stepTitle=l?labels[step]:step===0?"闭卷模拟考试":"考试复盘";
 $("gdStepLabel").textContent="步骤 "+(step+1)+" / "+total;$("gdTime").textContent=(l?times[step]:step===0?120:60)+" 分钟";
 $("gdSteps").replaceChildren();for(var i=0;i<total;i++){var li=document.createElement("li");li.className=i<step?"is-done":i===step?"is-current":"";li.setAttribute("aria-label","步骤 "+(i+1)+(i<step?" 已完成":i===step?" 当前":" 未到达"));$("gdSteps").appendChild(li);}
@@ -6746,13 +6750,15 @@ $("gdStepTitle").textContent=stepTitle;$("gdBack").disabled=step===0;$("gdNext")
 showCoach(!!l&&[0,4,5].includes(step));
 if(l&&step===0){content="<p>"+esc(l.intro)+"</p><p><strong>本课目标：</strong>"+esc(l.goal)+"</p>"+buttonAI();}
 else if(l&&step===1){content='<div class="gd-flow" aria-label="原理流程">'+l.flow.map(function(n,i){return (i?'<span class="gd-arrow" aria-hidden="true">→</span>':'')+'<span class="gd-node">'+esc(n)+'</span>';}).join("")+'</div><p>'+esc(l.flowNote)+'</p><p class="gd-muted">用自己的话解释每一步的作用，再进入视频。</p>';}
-else if(l&&step===2){content="<p>只看本课相关章节，不必从头观看 12 小时视频，也不必完整复刻演示。以下为原课程已整理的章节起点；看完重点即可返回。</p>";var links=oldPanel().querySelectorAll('a[href*="youtube.com/watch"]');links.forEach(function(a){content+='<a class="gd-link" href="'+esc(a.href)+'" target="_blank" rel="noopener noreferrer">'+esc(a.textContent)+' ↗</a>';});}
-else if(l&&step===3){content="<p>先阅读官方考纲中与本课相关的目标："+esc(l.ids)+"。以下页码是 PDF 文件页索引。</p>";l.pages.forEach(function(p){content+='<a class="gd-link" href="'+guidePath+'#page='+p+'" target="_blank" rel="noopener noreferrer">官方考纲 · PDF 第 '+p+' 页 ↗</a>';});content+="<p><strong>阅读时回答：</strong>"+esc(l.check)+"</p>";}
+else if(l&&step===2){content="<p>只看本课相关章节，不必从头观看 12 小时视频，也不必完整复刻演示。以下为原课程已整理的章节起点；看完重点即可返回。</p>";var links=oldPanel().querySelectorAll('a[href*="youtube.com/watch"]');links.forEach(function(a,i){content+='<a class="gd-link" data-gd-video="'+i+'" target="_blank" rel="noopener noreferrer">'+esc(a.textContent)+' ↗</a>';});}
+else if(l&&step===3){content="<p>先阅读官方考纲中与本课相关的目标："+esc(l.ids)+"。以下页码是 PDF 文件页索引。</p>";l.pages.forEach(function(p){content+='<a class="gd-link" data-gd-page="'+p+'" target="_blank" rel="noopener noreferrer">官方考纲 · PDF 第 '+p+' 页 ↗</a>';});content+="<p><strong>阅读时回答：</strong>"+esc(l.check)+"</p>";}
 else if(l&&step===4){content="<p>用虚构数据或临时文件完成下面的最小实验；无需购买工具，也不需要使用真实客户数据。</p><ol>"+l.lab.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ol><p><strong>验收标准：</strong>"+esc(l.check)+'</p><label><input type="checkbox" id="gdLabCheck" '+(d.lab?'checked':'')+'> 我已完成实验并检查结果</label><p>'+buttonAI()+'</p>';$("gdNext").disabled=!d.lab;}
 else if(l&&step===5){content="<p>先做本课两道原创概念自测，答错可重试。全部答对才可进入下一天；这不代表正式掌握全部考纲。</p>";l.quiz.forEach(function(q,i){var chosen=d.answers[i];content+='<section class="gd-quiz"><p><strong>'+String(i+1)+'. '+esc(q[0])+'</strong></p><div class="gd-opts">'+q.slice(1,4).map(function(o,j){return '<button type="button" data-gd-q="'+i+'" data-gd-option="'+j+'" aria-pressed="'+(chosen===j)+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>';}).join("")+'</div>'+(chosen!==undefined?'<p class="gd-feedback" role="status">'+(chosen===q[4]?"回答正确。":"暂未答对，请重新选择。")+" "+esc(q[5])+"</p>":"")+'</section>';});content+=buttonAI();$("gdNext").disabled=!passed(d,l);}
 else if(!l&&step===0){var hist=examHistory();content='<p>请选择开始当前固定试卷。考试期间不使用 AI；计时、题目标记、刷新恢复、交卷评分由现有考试系统处理。</p><button class="btn btn-primary gd-main" id="gdExam" type="button">'+(hasActiveExam()?"继续正在进行的考试":"开始 "+("ABC"[state.day-12])+" 卷（120分钟）")+'</button>'+(hist?'<p class="gd-feedback">本卷已有交卷记录：'+esc(hist.correct)+' / '+esc(hist.total)+' 题正确。可直接继续复盘或重做。</p>':'<p class="gd-muted">交卷后点击「返回今日课堂」，即可进入复盘。</p>');$("gdNext").disabled=!hist||hasActiveExam();}
 else{var hist=examHistory();content='<p>本卷成绩：'+(hist?esc(hist.correct)+" / "+esc(hist.total):"尚未找到交卷记录")+'</p><ol><li>回顾交卷后列出的错题与猜对题。</li><li>按五大领域统计寻找最薄弱目标。</li><li>用自己的话解释两个错误决策及其正确做法。</li></ol><a class="gd-link" href="#studio" id="gdReview">打开错题复习 ↗</a><label><input type="checkbox" id="gdLabCheck" '+(d.lab?'checked':'')+'> 我已完成本卷复盘</label>';$("gdNext").disabled=!d.lab||!hist||hasActiveExam();}
 $("gdContent").innerHTML=content;
+$("gdContent").querySelectorAll("[data-gd-video]").forEach(function(a){var src=oldPanel().querySelectorAll('a[href*="youtube.com/watch"]')[Number(a.dataset.gdVideo)];if(src)a.href=src.href;});
+$("gdContent").querySelectorAll("[data-gd-page]").forEach(function(a){a.href=guidePath+"#page="+a.dataset.gdPage;});
 var ask=$("gdAsk");if(ask)ask.addEventListener("click",teach);
 var lab=$("gdLabCheck");if(lab)lab.addEventListener("change",function(){d.lab=lab.checked;save();$("gdNext").disabled=!lab.checked||(!l&&(!examHistory()||hasActiveExam()));});
 $("gdContent").querySelectorAll("[data-gd-q]").forEach(function(b){b.addEventListener("click",function(){d.answers[Number(b.dataset.gdQ)]=Number(b.dataset.gdOption);save();render();});});
