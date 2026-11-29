@@ -131,6 +131,8 @@ try{
  assert.match(await page.locator('#examReport').innerText(),/1 \/ 60/);
  assert.match(await page.locator('#examReport').innerText(),/完整 60 题复盘/);
  await page.locator('#examReport a[href="#top"]').click();
+ await page.locator('#gdLesson').waitFor({state:'visible'});
+ await page.waitForFunction(()=>!document.getElementById('gdNext').disabled);
  assert.equal(await page.locator('#gdNext').isEnabled(),true);
  await page.locator('#gdNext').click();
  assert.match(await page.locator('#gdStepTitle').innerText(),/考试复盘/);
