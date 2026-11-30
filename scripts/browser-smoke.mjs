@@ -53,8 +53,26 @@ try{
  assert.equal(await page.locator('#studio').isVisible(),false);
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
  await page.locator('#gdStart').click();
- assert.match(await page.locator('#gdStepTitle').innerText(),/AI 老师讲解/);
+ assert.match(await page.locator('#gdStepTitle').innerText(),/互动实验/);
  assert.ok(await page.locator('#gdCoachSlot').isVisible());
+ assert.equal(await page.locator('[data-d1-run]').count(),2);
+ assert.equal(await page.locator('[data-d1-run="D1.1-0"]').isEnabled(),false);
+ await page.locator('input[name="d1-D1.1-0"][value="0"]').check();
+ await page.locator('[data-d1-run="D1.1-0"]').click();
+ assert.match(await page.locator('[data-d1-result="D1.1-0"]').innerText(),/约束未满足/);
+ await page.locator('input[name="d1-D1.1-0"][value="1"]').check();
+ await page.locator('[data-d1-run="D1.1-0"]').click();
+ assert.match(await page.locator('[data-d1-result="D1.1-0"]').innerText(),/tool_result\(t1\)/);
+ await page.locator('input[name="d1-D1.1-1"][value="0"]').check();
+ await page.locator('[data-d1-run="D1.1-1"]').click();
+ assert.match(await page.locator('.d1-lab-area h3').first().innerText(),/1 \/ 1 完成/);
+ await page.locator('[data-d1-note="D1.1"]').fill('工具请求不是结束信号');
+ await page.reload({waitUntil:'domcontentloaded'});await indexed();
+ assert.match(await page.locator('[data-d1-result="D1.1-0"]').innerText(),/约束满足/);
+ assert.equal(await page.locator('[data-d1-note="D1.1"]').inputValue(),'工具请求不是结束信号');
+ assert.ok((await page.locator('.d1-lab a').getAttribute('href')).endsWith('#page=5'));
+ console.log('browser: D1.1 incorrect and corrected branches, trace, local persistence and source link passed');
+
  assert.ok(await page.locator('#gdNext').isEnabled());
  await page.locator('#openSettings').click();
  await page.locator('#provider').selectOption('deepseek');
@@ -68,7 +86,7 @@ try{
  await page.reload({waitUntil:'domcontentloaded'});await indexed();
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ccarf.key'))),fake);
  assert.equal(await page.evaluate(()=>window.CCARF_AI.config().provider),'deepseek');
- assert.match(await page.locator('#gdStepTitle').innerText(),/AI 老师讲解/);
+ assert.match(await page.locator('#gdStepTitle').innerText(),/互动实验/);
  await page.locator('#gdAsk').click();
  await page.waitForFunction(()=>document.getElementById('chatLog')?.textContent.includes('本次检索候选资料'));
  await page.waitForFunction(()=>!window.CCARF_guidedBusy());
