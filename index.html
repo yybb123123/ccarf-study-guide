@@ -874,6 +874,17 @@ body.gd-tool #top{display:none}body.gd-tool #studio:target,body.gd-tool #academy
 body:not(.gd-tool) .foot-keys{display:none}
 .topnav{gap:16px}.topbar #printBtn{display:none}
 @media(max-width:600px){#top{padding-top:20px}#guided{padding:0 14px}.gd-card{border-radius:14px}.gd-flow{flex-direction:column;align-items:stretch}.gd-arrow{text-align:center;transform:rotate(90deg)}.gd-controls .btn-primary{min-width:160px}.topnav{display:none!important}#guided #coach .chat-log{max-height:300px}}
+</style><style id="exam-guide-reader-css">
+#gdGuideReader{width:min(1120px,calc(100% - 24px));max-width:none;max-height:92dvh;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:0;overflow:auto}
+#gdGuideReader::backdrop{background:rgba(0,0,0,.65)}
+.ggr-top{position:sticky;top:0;z-index:2;background:var(--surface);padding:18px 22px;border-bottom:1px solid var(--line)}
+.ggr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ggr-top h2{font-size:22px;margin:0}.ggr-top p{margin:8px 0;font-size:13px;color:var(--ink-3)}
+.ggr-tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.ggr-tabs button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);cursor:pointer}
+.ggr-tabs button[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);font-weight:700}
+#ggrBody{padding:16px 22px 28px}.ggr-task{border-bottom:1px solid var(--line);padding:16px 0}.ggr-task:last-child{border:0}.ggr-task h3{margin:6px 0 12px;font-size:18px}.ggr-cols{display:grid;gap:18px}.ggr-cols.both{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ggr-col{min-width:0;overflow-wrap:anywhere}.ggr-col h4{margin:14px 0 6px}.ggr-col ul{padding-left:22px}.ggr-col li{margin:8px 0;line-height:1.65}.ggr-en{white-space:pre-wrap;line-height:1.65;font-family:var(--font-sans);font-size:14px;margin:0}.ggr-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}.ggr-links a{display:inline-block}.ggr-links [hidden]{display:none!important}
+@media(max-width:720px){.ggr-cols.both{grid-template-columns:1fr}.ggr-top{padding:14px}#ggrBody{padding:12px 14px}.ggr-top h2{font-size:18px}}
 </style></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -911,7 +922,7 @@ body:not(.gd-tool) .foot-keys{display:none}
 <main id="main">
 
 <section class="hero" id="top">
-<div id="guided" aria-label="引导式学习课堂"><div class="gd-meta"><span class="gd-kicker">CCAR-F · 14 天认证训练营</span><span class="gd-muted" id="gdDayCount"></span></div><div class="gd-progress" role="progressbar" aria-label="课程完成进度" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"><span id="gdBar" style="width:0%"></span></div><p class="gd-muted" id="gdProgress">正在读取学习进度…</p><h1 id="gdTitle">第一课：Agent Loop</h1><p id="gdGoal"></p><section class="gd-card" id="gdWelcome"><span class="gd-kicker">今日学习 · 约 180 分钟</span><h2 id="gdWelcomeTitle">从这里开始</h2><p id="gdWelcomeText">点击开始，先做架构互动实验，再进入原理与英文考试题。</p><button type="button" class="btn btn-primary gd-main" id="gdStart">开始第一课 →</button><p class="gd-muted">进度在本机自动保存。没有 API Key 也能阅读讲义、看视频并完成自测。</p></section><section class="gd-card" id="gdLesson" hidden><div class="gd-meta"><span class="gd-kicker" id="gdStepLabel"></span><span class="gd-muted" id="gdTime"></span></div><ol id="gdSteps" class="gd-steps" aria-label="本课步骤"></ol><h2 id="gdStepTitle" tabindex="-1"></h2><div class="gd-content" id="gdContent"></div><div id="gdCoachSlot" hidden></div><div class="gd-controls"><button type="button" class="btn btn-quiet" id="gdBack">上一步</button><button type="button" class="btn btn-primary" id="gdNext">完成，继续 →</button></div><p class="gd-muted" id="gdNotice" aria-live="polite"></p></section><details class="gd-secondary"><summary>课程目录与辅助工具（按需打开）</summary><label for="gdDaySelect">跳到某一天（不会自动标记完成）</label><select id="gdDaySelect"></select><a href="#academy14">原课程路线</a><a href="#studio" data-ac-tab="review">错题复习</a><a href="#studio" data-ac-tab="kb">知识库</a><a href="#plan">完整资料</a><a href="#studio" data-ac-tab="exam">模拟考试</a><a href="#academy-traps">架构陷阱</a><a href="#academy-video">视频目录</a></details></div>
+<div id="guided" aria-label="引导式学习课堂"><div class="gd-meta"><span class="gd-kicker">CCAR-F · 14 天认证训练营</span><span class="gd-muted" id="gdDayCount"></span></div><div class="gd-progress" role="progressbar" aria-label="课程完成进度" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"><span id="gdBar" style="width:0%"></span></div><p class="gd-muted" id="gdProgress">正在读取学习进度…</p><h1 id="gdTitle">第一课：Agent Loop</h1><p id="gdGoal"></p><section class="gd-card" id="gdWelcome"><span class="gd-kicker">今日学习 · 约 180 分钟</span><h2 id="gdWelcomeTitle">从这里开始</h2><p id="gdWelcomeText">点击开始，先做架构互动实验，再进入原理与英文考试题。</p><button type="button" class="btn btn-primary gd-main" id="gdStart">开始第一课 →</button><p class="gd-muted">进度在本机自动保存。没有 API Key 也能阅读讲义、看视频并完成自测。</p></section><section class="gd-card" id="gdLesson" hidden><div class="gd-meta"><span class="gd-kicker" id="gdStepLabel"></span><span class="gd-muted" id="gdTime"></span></div><ol id="gdSteps" class="gd-steps" aria-label="本课步骤"></ol><h2 id="gdStepTitle" tabindex="-1"></h2><div class="gd-content" id="gdContent"></div><div id="gdCoachSlot" hidden></div><div class="gd-controls"><button type="button" class="btn btn-quiet" id="gdBack">上一步</button><button type="button" class="btn btn-primary" id="gdNext">完成，继续 →</button></div><p class="gd-muted" id="gdNotice" aria-live="polite"></p></section><details class="gd-secondary"><summary>课程目录与辅助工具（按需打开）</summary><label for="gdDaySelect">跳到某一天（不会自动标记完成）</label><select id="gdDaySelect"></select><a href="#academy14">原课程路线</a><a href="#studio" data-ac-tab="review">错题复习</a><a href="#studio" data-ac-tab="kb">知识库</a><button class="btn btn-quiet" type="button" id="gdGuideAll">官方考纲 · 中英阅读</button><a href="#plan">完整资料</a><a href="#studio" data-ac-tab="exam">模拟考试</a><a href="#academy-traps">架构陷阱</a><a href="#academy-video">视频目录</a></details></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Anthropic 认证 · 备考工作台</p>
@@ -6694,6 +6705,7 @@ refresh();
 })();
 </script>
 <script>(function(){var key='ccarf.academy14.v1',st={day:1,done:{},wrong:{}};try{var saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&saved.done&&saved.wrong)st=saved}catch(e){}function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch(e){document.getElementById('academy-progress').textContent+=' · 本地存储不可用'}}function render(){document.querySelectorAll('[data-ac-day]').forEach(function(b){var n=Number(b.dataset.acDay);b.setAttribute('aria-pressed',String(n===st.day));b.textContent='Day '+n+(st.done[n]?' ✓':'')});document.querySelectorAll('[data-ac-panel]').forEach(function(p){p.hidden=Number(p.dataset.acPanel)!==st.day});document.querySelectorAll('[data-ac-done]').forEach(function(c){c.checked=!!st.done[c.dataset.acDone]});document.querySelectorAll('[data-ac-wrong]').forEach(function(c){c.checked=!!st.wrong[c.dataset.acWrong]});document.getElementById('academy-progress').textContent='已完成 '+Object.keys(st.done).filter(function(k){return st.done[k]}).length+' / 14 天 · 本机保存'}if(!(st.day>=1&&st.day<=14))st.day=1;document.querySelectorAll('[data-ac-day]').forEach(function(b){b.addEventListener('click',function(){st.day=Number(b.dataset.acDay);render();save();window.dispatchEvent(new Event('ccarf:academy-day'))})});document.querySelectorAll('[data-ac-done]').forEach(function(c){c.addEventListener('change',function(){st.done[c.dataset.acDone]=c.checked;render();save();window.dispatchEvent(new Event('ccarf:academy-day'))})});document.querySelectorAll('[data-ac-wrong]').forEach(function(c){c.addEventListener('change',function(){st.wrong[c.dataset.acWrong]=c.checked;save()})});document.getElementById('ac-review').addEventListener('click',function(){document.querySelectorAll('.academy-trap').forEach(function(d){d.hidden=!d.querySelector('input').checked})});document.getElementById('ac-all').addEventListener('click',function(){document.querySelectorAll('.academy-trap').forEach(function(d){d.hidden=false})});document.querySelectorAll('[data-ac-tab]').forEach(function(a){a.addEventListener('click',function(){var b=document.querySelector('#studio [data-tab="'+a.dataset.acTab+'"]');if(b)b.click();if(a.dataset.acPaper){var p=document.getElementById("examPaper");if(p)p.value=a.dataset.acPaper}})});render();window.dispatchEvent(new Event('ccarf:academy-day'))})();</script>
+<dialog id="gdGuideReader" aria-labelledby="ggrTitle"><header class="ggr-top"><div class="ggr-row"><h2 id="ggrTitle">核对官方考纲</h2><button id="ggrClose" class="btn btn-quiet" type="button">关闭</button></div><p id="ggrMeta">中文学习译文 / 英文原文</p><div class="ggr-tabs" id="ggrTabs" role="group" aria-label="考纲语言"><button type="button" data-guide-lang="zh" aria-pressed="true">中文</button><button type="button" data-guide-lang="en" aria-pressed="false">English</button><button type="button" data-guide-lang="both" aria-pressed="false">中英对照</button></div><div class="ggr-links"><a id="ggrOriginal" target="_blank" rel="noopener noreferrer">英文原版 PDF ↗</a><a id="ggrChinese" target="_blank" rel="noopener noreferrer" hidden>本机已导入的中文 PDF ↗</a><button id="ggrAll" type="button" class="btn btn-quiet">查看全部 30 项目标</button></div></header><div id="ggrBody" aria-live="polite"></div></dialog>
 <script id="ccarf-guided">
 (function(){
 "use strict";
@@ -6739,7 +6751,7 @@ function d1Markup(d){
         c.options.map(function(o,j){return '<label class="d1-option"><input type="radio" name="d1-'+key+'" value="'+j+'" '+(selected===j?'checked':'')+'> <span>'+esc(o[0])+'</span></label>';}).join("")+
         '<button class="btn btn-primary btn-sm" type="button" data-d1-run="'+key+'" '+(result?'':'disabled')+'>运行模拟</button>'+
         '<div class="d1-result" tabindex="-1" aria-live="polite" data-d1-result="'+key+'">'+(result?'<p><strong>'+(result.ok?'✓ 约束满足':'✗ 约束未满足')+'</strong></p><ol class="d1-trace">'+result.trace.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol><p>'+esc(result.why)+'</p>':'<p class="gd-muted">尚未运行。</p>')+'</div></fieldset>';
-      }).join("")+'<p><strong>费曼复述：</strong>'+esc(l.feynman)+'</p><label>用自己的话解释（仅本机保存，不自动评分）<textarea class="d1-note" data-d1-note="'+l.id+'" rows="3" placeholder="解释原因，而不只是记答案。">'+esc((d.d1Notes&&d.d1Notes[l.id])||"")+'</textarea></label><a class="gd-link" data-gd-page="'+l.page+'" target="_blank" rel="noopener noreferrer">核对官方考纲 '+esc(l.id)+' · PDF 第 '+l.page+' 页 ↗</a></article>';
+      }).join("")+'<p><strong>费曼复述：</strong>'+esc(l.feynman)+'</p><label>用自己的话解释（仅本机保存，不自动评分）<textarea class="d1-note" data-d1-note="'+l.id+'" rows="3" placeholder="解释原因，而不只是记答案。">'+esc((d.d1Notes&&d.d1Notes[l.id])||"")+'</textarea></label><a class="gd-link" data-gd-page="'+l.page+'" data-gd-task="'+esc(l.id)+'">核对官方考纲 '+esc(l.id)+' · PDF 第 '+l.page+' 页 · 中/英</a></article>';
     }).join("")+'</section>';
 }
 function d1Bind(d){
@@ -6762,6 +6774,38 @@ function d1Bind(d){
 }
 var labels=["AI 老师讲解","图解核心原理","观看指定视频","阅读指定资料","动手实践","测试与复盘"],times=[15,15,60,30,40,20];
 var guidePath="01_官方考纲_必读_最优先/00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf".split("/").map(encodeURIComponent).join("/");
+var guideDataPromise=null,guideSelection={page:5,task:null,all:false},guideMode=read("ccarf.guide.language","zh"),guideChineseURL=null,guideRequest=0;
+if(["zh","en","both"].indexOf(guideMode)<0)guideMode="zh";
+var guideDialog=$("gdGuideReader");
+function getGuideData(){
+  if(!guideDataPromise)guideDataPromise=Promise.all([fetch("data/exam-objectives.json"),fetch("data/exam-objectives-zh.json")]).then(function(rs){if(rs.some(function(x){return !x.ok;}))throw Error("考纲数据加载失败");return Promise.all(rs.map(function(x){return x.json();}));}).then(function(parts){var en=parts[0],zh=parts[1];if(en.sourceSha256!==zh.sourceSha256||en.guideVersion!==zh.guideVersion||en.taskStatements.length!==30||zh.tasks.length!==30||en.taskStatements.some(function(t,i){return t.id!==zh.tasks[i].id;}))throw Error("中英文考纲版本不一致");return {en:en,zh:zh};}).catch(function(e){guideDataPromise=null;throw e;});return guideDataPromise;
+}
+function guideList(title,arr){return "<h4>"+esc(title)+"</h4><ul>"+arr.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";}
+function guideRender(data){
+  var selection=guideSelection, tasks=data.en.taskStatements.filter(function(x){return selection.all|| (selection.task?x.id===selection.task:x.sourcePage===selection.page);});
+  $("ggrTitle").textContent=selection.all?"官方考纲 · 全部 30 项考试目标":selection.task?"核对官方考纲 · "+selection.task:"核对官方考纲 · PDF 第 "+selection.page+" 页";
+  $("ggrMeta").textContent="考纲 "+data.en.guideVersion+" · 中文为基于英文考纲提取内容的学习译文，非官方中文版本。";
+  $("ggrTabs").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.guideLang===guideMode));});
+  if(!tasks.length){$("ggrBody").textContent="此页未包含独立的 Task Statement，请通过英文原版 PDF 核对。也可以选择全部考试目标。";return;}
+  var zhMap=new Map(data.zh.tasks.map(function(x){return [x.id,x];}));
+  $("ggrBody").innerHTML=tasks.map(function(t){var z=zhMap.get(t.id);return '<article class="ggr-task"><p class="gd-kicker">'+esc(t.id)+' · PDF 第 '+t.sourcePage+' 页</p><div class="ggr-cols '+(guideMode==="both"?"both":"")+'">'+
+    (guideMode!=="en"?'<section class="ggr-col"><p class="gd-muted">中文学习译文</p><h3>'+esc(z.title)+'</h3>'+guideList("知识要求 · Knowledge of",z.knowledge)+guideList("技能要求 · Skills in",z.skills)+'</section>':"")+
+    (guideMode!=="zh"?'<section class="ggr-col" lang="en"><p class="gd-muted">English · extracted from the official guide</p><h3>'+esc(t.officialTitle)+'</h3><pre class="ggr-en">'+esc(t.officialText)+'</pre></section>':"")+'</div></article>';}).join("");
+}
+async function openGuide(page,task,all){
+  var req=++guideRequest;guideSelection={page:page||5,task:task||null,all:!!all};
+  $("ggrOriginal").href=guidePath+(all?"":"#page="+guideSelection.page);
+  $("ggrChinese").hidden=true;$("ggrMeta").textContent="正在加载考纲…";$("ggrBody").textContent="正在加载中英文内容…";
+  if(!guideDialog.open)guideDialog.showModal();
+  $("ggrTabs").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.guideLang===guideMode));});
+  try{var data=await getGuideData();if(req!==guideRequest)return;guideRender(data);}catch(e){if(req===guideRequest)$("ggrBody").textContent=e.message+"。可打开英文原版 PDF 或重试。";}
+  try{var rec=window.CCARF_PDF&&(await window.CCARF_PDF.snapshot()).find(function(x){return x.source==="00_CCAR-F_Exam_Guide_v1.1_官方42页.pdf";});if(req!==guideRequest||!guideDialog.open)return;if(rec&&rec.blob){if(guideChineseURL)URL.revokeObjectURL(guideChineseURL);guideChineseURL=URL.createObjectURL(rec.blob);$("ggrChinese").href=guideChineseURL;$("ggrChinese").hidden=false;}}catch(e){}
+}
+$("ggrTabs").addEventListener("click",function(e){var b=e.target.closest("button[data-guide-lang]");if(!b)return;guideMode=b.dataset.guideLang;try{localStorage.setItem("ccarf.guide.language",JSON.stringify(guideMode));}catch(e){}getGuideData().then(guideRender).catch(function(e){$("ggrBody").textContent=e.message;});});
+$("ggrClose").addEventListener("click",function(){guideDialog.close();});
+$("ggrAll").addEventListener("click",function(){openGuide(5,null,true);});
+$("gdGuideAll").addEventListener("click",function(){openGuide(5,null,true);});
+guideDialog.addEventListener("close",function(){guideRequest++;if(guideChineseURL){URL.revokeObjectURL(guideChineseURL);guideChineseURL=null;}$("ggrChinese").hidden=true;});
 var currentCoach=$("coach"),slot=$("gdCoachSlot");slot.appendChild(currentCoach);
 currentCoach.querySelector("h2").textContent="AI 老师 · 本课互动";
 $("chatInput").placeholder="在这里回答老师的问题，或提出你没懂的地方。";
@@ -6811,7 +6855,7 @@ showCoach(!!l&&[0,4,5].includes(step));
 if(l&&step===0){content=d1Markup(d)+"<p>"+esc(l.intro)+"</p><p><strong>本课目标：</strong>"+esc(l.goal)+"</p>"+buttonAI();}
 else if(l&&step===1){content='<div class="gd-flow" aria-label="原理流程">'+l.flow.map(function(n,i){return (i?'<span class="gd-arrow" aria-hidden="true">→</span>':'')+'<span class="gd-node">'+esc(n)+'</span>';}).join("")+'</div><p>'+esc(l.flowNote)+'</p><p class="gd-muted">用自己的话解释每一步的作用，再进入视频。</p>';}
 else if(l&&step===2){content="<p>只看本课相关章节，不必从头观看 12 小时视频，也不必完整复刻演示。以下为原课程已整理的章节起点；看完重点即可返回。</p>";var links=oldPanel().querySelectorAll('a[href*="youtube.com/watch"]');links.forEach(function(a,i){content+='<a class="gd-link" data-gd-video="'+i+'" target="_blank" rel="noopener noreferrer">'+esc(a.textContent)+' ↗</a>';});}
-else if(l&&step===3){content="<p>先阅读官方考纲中与本课相关的目标："+esc(l.ids)+"。以下页码是 PDF 文件页索引。</p>";l.pages.forEach(function(p){content+='<a class="gd-link" data-gd-page="'+p+'" target="_blank" rel="noopener noreferrer">官方考纲 · PDF 第 '+p+' 页 ↗</a>';});content+="<p><strong>阅读时回答：</strong>"+esc(l.check)+"</p>";}
+else if(l&&step===3){content="<p>先阅读官方考纲中与本课相关的目标："+esc(l.ids)+"。点击对应页码可在本页阅读中文学习译文、英文考纲原文，或中英对照。</p>";l.pages.forEach(function(p){content+='<a class="gd-link" data-gd-page="'+p+'">官方考纲 · PDF 第 '+p+' 页 · 中/英</a>';});content+="<p><strong>阅读时回答：</strong>"+esc(l.check)+"</p>";}
 else if(l&&step===4){content=d1Markup(d)+"<p>用虚构数据或临时文件完成下面的最小实验；无需购买工具，也不需要使用真实客户数据。</p><ol>"+l.lab.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ol><p><strong>验收标准：</strong>"+esc(l.check)+'</p><label><input type="checkbox" id="gdLabCheck" '+(d.lab?'checked':'')+'> 我已完成实验并检查结果</label><p>'+buttonAI()+'</p>';$("gdNext").disabled=!d.lab;}
 else if(l&&step===5){content="<p>先做本课两道原创概念自测，答错可重试。全部答对才可进入下一天；这不代表正式掌握全部考纲。</p>";l.quiz.forEach(function(q,i){var chosen=d.answers[i];content+='<section class="gd-quiz"><p><strong>'+String(i+1)+'. '+esc(q[0])+'</strong></p><div class="gd-opts">'+q.slice(1,4).map(function(o,j){return '<button type="button" data-gd-q="'+i+'" data-gd-option="'+j+'" aria-pressed="'+(chosen===j)+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>';}).join("")+'</div>'+(chosen!==undefined?'<p class="gd-feedback" role="status">'+(chosen===q[4]?"回答正确。":"暂未答对，请重新选择。")+" "+esc(q[5])+"</p>":"")+'</section>';});content+=buttonAI();$("gdNext").disabled=!passed(d,l);}
 else if(!l&&step===0){var hist=examHistory();content='<p>请选择开始当前固定试卷。考试期间不使用 AI；计时、题目标记、刷新恢复、交卷评分由现有考试系统处理。</p><button class="btn btn-primary gd-main" id="gdExam" type="button">'+(hasActiveExam()?"继续正在进行的考试":"开始 "+("ABC"[state.day-12])+" 卷（120分钟）")+'</button>'+(hist?'<p class="gd-feedback">本卷已有交卷记录：'+esc(hist.correct)+' / '+esc(hist.total)+' 题正确。可直接继续复盘或重做。</p>':'<p class="gd-muted">交卷后点击「返回今日课堂」，即可进入复盘。</p>');$("gdNext").disabled=!hist||hasActiveExam();}
@@ -6819,7 +6863,7 @@ else{var hist=examHistory();content='<p>本卷成绩：'+(hist?esc(hist.correct)
 $("gdContent").innerHTML=content;
 d1Bind(d);
 $("gdContent").querySelectorAll("[data-gd-video]").forEach(function(a){var src=oldPanel().querySelectorAll('a[href*="youtube.com/watch"]')[Number(a.dataset.gdVideo)];if(src)a.href=src.href;});
-$("gdContent").querySelectorAll("[data-gd-page]").forEach(function(a){a.href=guidePath+"#page="+a.dataset.gdPage;});
+$("gdContent").querySelectorAll("[data-gd-page]").forEach(function(a){a.href=guidePath+"#page="+a.dataset.gdPage;a.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openGuide(Number(a.dataset.gdPage),a.dataset.gdTask,false);});});
 var ask=$("gdAsk");if(ask)ask.addEventListener("click",teach);
 var lab=$("gdLabCheck");if(lab)lab.addEventListener("change",function(){d.lab=lab.checked;save();$("gdNext").disabled=!lab.checked||(!l&&(!examHistory()||hasActiveExam()));});
 $("gdContent").querySelectorAll("[data-gd-q]").forEach(function(b){b.addEventListener("click",function(){d.answers[Number(b.dataset.gdQ)]=Number(b.dataset.gdOption);save();render();});});
